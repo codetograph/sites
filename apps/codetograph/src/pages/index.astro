@@ -1,0 +1,240 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base
+  title="codetograph · Reusable engines and SaaS products, with AI built in"
+  description="codetograph designs the core engines that apps share, then builds SaaS products on top of them, with AI working inside each one."
+>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a href="#top" class="brand">
+        <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true" fill="none" stroke="#5CE1E6" stroke-width="1.6">
+          <path d="M6 20 L14 8 L22 18 Z" stroke-opacity="0.55"></path>
+          <circle cx="6" cy="20" r="3" fill="#070A12"></circle>
+          <circle cx="14" cy="8" r="3" fill="#070A12"></circle>
+          <circle cx="22" cy="18" r="3" fill="#8B7CFF" stroke="#8B7CFF"></circle>
+        </svg>
+        codetograph
+      </a>
+      <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-menu" data-menu-toggle>
+        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 6h14M3 10h14M3 14h14"></path></svg>
+      </button>
+      <nav id="site-menu" class="site-nav" aria-label="Main">
+        <a href="#vision">Vision</a>
+        <a href="#engines">Engines</a>
+        <a href="#products">Products</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="top" class="hero">
+      <canvas class="hero-wave" aria-hidden="true" data-wave></canvas>
+      <div class="hero-shade" aria-hidden="true"></div>
+      <div class="wrap hero-inner">
+        <div class="label">SaaS · Engines · AI</div>
+        <h1>Reusable engines and SaaS products, with AI built in.</h1>
+        <p class="hero-sub">codetograph designs the core engines that apps share, then builds SaaS products on top of them, with AI working inside each one rather than bolted on.</p>
+        <div class="hero-cta">
+          <a href="#engines" class="btn btn-primary">Explore the engines</a>
+        </div>
+      </div>
+      <div class="wrap hero-foot" aria-hidden="true">
+        <span>Engine 01 · Ledgerline · In development</span><span>Scroll ↓</span>
+      </div>
+    </section>
+
+    <section id="vision" class="section">
+      <div class="wrap vision reveal">
+        <div>
+          <div class="label">01 / Vision</div>
+          <h2 class="section-title">One core, many products.</h2>
+          <p class="muted vision-text">Most apps rebuild the same foundations. codetograph builds each foundation once, as an engine, and every product reuses it. AI sits between the engines and the products: it proposes, and people confirm.</p>
+        </div>
+        <div class="layers">
+          <div class="layer">
+            <div class="layer-tag">Layer 3</div>
+            <div class="layer-title">SaaS products</div>
+            <div class="layer-text">The apps people use every day.</div>
+          </div>
+          <div class="layer layer-ai">
+            <div class="layer-tag">Layer 2</div>
+            <div class="layer-title">AI integration</div>
+            <div class="layer-text">Recognition, extraction and search that suggest, never decide.</div>
+          </div>
+          <div class="layer layer-engine">
+            <div class="layer-tag">Layer 1</div>
+            <div class="layer-title">Engines</div>
+            <div class="layer-text">Reusable TypeScript cores for data, rules and storage.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="engines" class="band">
+      <div class="wrap section reveal">
+        <div class="label">02 / Engines</div>
+        <h2 class="section-title engines-title">The engines behind every product.</h2>
+        <div class="grid-auto">
+          <a href="https://ledgerline.codetograph.com" class="card card-link">
+            <span class="tag tag-cyan">Engine 01 · In development</span>
+            <span class="card-title">Ledgerline</span>
+            <span class="card-body">An inventory engine for React Native and Expo on SQLite: nested places, an append-only ledger, typed custom fields, search and AI box scan.</span>
+            <span class="stack">TypeScript · Expo · SQLite</span>
+            <span class="card-more">ledgerline.codetograph.com →</span>
+          </a>
+          <div class="card">
+            <span class="tag tag-violet">Engine 02 · Planned</span>
+            <span class="card-title">Sync engine</span>
+            <span class="card-body">Keeps local-first apps in step across devices. Each engine plugs into it rather than carrying its own sync.</span>
+          </div>
+          <div class="card dashed">
+            <span class="tag tag-plain">Engine 03 · Next</span>
+            <span class="card-title faded">More engines</span>
+            <span class="card-body faded">New engines join as products need them.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="products" class="section">
+      <div class="wrap reveal">
+        <div class="label">03 / Products</div>
+        <div class="products-head">
+          <h2 class="section-title">Products built on the engines.</h2>
+          <p class="muted">The first SaaS products are on the way. Each one starts from an engine above.</p>
+        </div>
+        <div class="grid-auto">
+          <div class="card dashed product">
+            <span class="tag tag-plain">Coming soon</span>
+            <span class="card-title faded">First product</span>
+            <span class="card-body faded">Built on Ledgerline.</span>
+          </div>
+          <div class="card dashed product">
+            <span class="tag tag-plain">Coming soon</span>
+            <span class="card-title faded">More to follow</span>
+            <span class="card-body faded">Each on an engine of its own.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="principles">
+      <div class="wrap section reveal">
+        <div class="label">04 / How we build</div>
+        <div class="principles-grid">
+          <div><h3>Local-first</h3><p class="muted">Apps work offline, and your data lives on your device.</p></div>
+          <div><h3>History you can trust</h3><p class="muted">Ledgers only ever add rows, so nothing is lost or quietly changed.</p></div>
+          <div><h3>AI proposes, you decide</h3><p class="muted">AI suggestions wait for your confirmation before anything changes.</p></div>
+          <div><h3>Reusable by design</h3><p class="muted">One engine, tested once, powers every product built on it.</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <span>© 2026 codetograph</span>
+      <span class="footer-links">
+        <a href="https://ledgerline.codetograph.com">Ledgerline</a>
+        <a href="https://www.maljuburi.com">Founded by Muhammad Al Juburi</a>
+      </span>
+    </div>
+  </footer>
+</Base>
+
+<script>
+  import { startWave } from '../scripts/wave';
+  const canvas = document.querySelector<HTMLCanvasElement>('[data-wave]');
+  if (canvas) startWave(canvas);
+</script>
+
+<style>
+  .site-header { position: relative; z-index: 3; }
+  .header-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 24px; padding-bottom: 24px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-family: var(--display); font-weight: 700; font-size: 20px; }
+  .site-nav { display: flex; align-items: center; gap: 28px; font-size: 15px; }
+  .menu-btn { display: none; width: 44px; height: 44px; border-radius: 12px; border: 1px solid var(--line); background: transparent; color: var(--text); align-items: center; justify-content: center; cursor: pointer; }
+
+  .hero { position: relative; margin-top: -92px; min-height: 760px; overflow: hidden; border-bottom: 1px solid var(--line-soft); }
+  .hero-wave { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .hero-shade { position: absolute; inset: 0; background: radial-gradient(60% 50% at 30% 30%, rgba(7, 10, 18, 0.85), rgba(7, 10, 18, 0) 70%); }
+  .hero-inner { position: relative; z-index: 1; padding-top: 190px; }
+  .hero h1 { margin-top: 20px; max-width: 860px; font-size: 72px; line-height: 1.04; letter-spacing: -0.03em; }
+  .hero-sub { margin-top: 28px; max-width: 620px; font-size: 19px; color: var(--body); }
+  .hero-cta { margin-top: 40px; display: flex; gap: 14px; flex-wrap: wrap; }
+  .hero-foot { position: absolute; z-index: 1; left: 0; right: 0; bottom: 28px; display: flex; justify-content: space-between; font-family: var(--mono); font-size: 12px; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; }
+
+  .vision { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 64px; align-items: center; }
+  .vision-text { margin-top: 22px; }
+  .layers { display: flex; flex-direction: column; gap: 12px; }
+  .layer { padding: 24px 28px; border-radius: 18px; border: 1px solid var(--line); background: var(--surface); }
+  .layer-tag { font-family: var(--mono); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+  .layer-title { margin-top: 4px; font-family: var(--display); font-size: 22px; font-weight: 600; }
+  .layer-text { color: var(--body); font-size: 15px; }
+  .layer-ai { border-color: var(--accent-2); background: rgba(139, 124, 255, 0.08); }
+  .layer-ai .layer-tag { color: var(--accent-2); }
+  .layer-engine { border-color: var(--accent); background: rgba(92, 225, 230, 0.07); }
+  .layer-engine .layer-tag { color: var(--accent); }
+
+  .engines-title { margin-bottom: 48px; }
+  .tag-cyan { background: rgba(92, 225, 230, 0.12); color: var(--accent); }
+  .tag-violet { background: rgba(139, 124, 255, 0.14); color: var(--accent-2); }
+  .tag-plain { padding-left: 0; color: var(--muted); }
+  .stack { font-family: var(--mono); font-size: 13px; color: var(--muted); }
+  .card-more { margin-top: auto; color: var(--accent); font-weight: 600; }
+  .card-link { transition: border-color 0.2s ease, transform 0.2s ease; }
+  .card-link:hover { color: var(--text); border-color: var(--accent); transform: translateY(-2px); }
+  .faded { color: var(--muted); }
+  .product { min-height: 160px; }
+  .product .card-title { font-size: 24px; font-weight: 600; color: var(--body); }
+
+  .products-head { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 24px; margin: 16px 0 48px; }
+  .products-head .section-title { margin-top: 0; }
+  .products-head p { max-width: 420px; }
+
+  .principles { border-top: 1px solid var(--line-soft); }
+  .principles-grid { margin-top: 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 36px; }
+  .principles-grid h3 { font-size: 20px; font-weight: 600; letter-spacing: -0.01em; }
+  .principles-grid p { margin-top: 8px; font-size: 15px; }
+
+  .site-footer { border-top: 1px solid var(--line-soft); }
+  .footer-row { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; padding-top: 32px; padding-bottom: 32px; font-size: 14px; color: var(--muted); }
+  .footer-links { display: flex; gap: 24px; flex-wrap: wrap; }
+  .footer-links a { color: var(--body); }
+
+  @media (max-width: 720px) {
+    .header-row { padding-top: 18px; padding-bottom: 18px; }
+    .brand { font-size: 18px; }
+    .menu-btn { display: flex; }
+    .site-nav { display: none; position: absolute; top: 72px; left: 20px; right: 20px; flex-direction: column; align-items: stretch; gap: 0; padding: 8px; border-radius: 16px; border: 1px solid var(--line); background: var(--surface); }
+    .site-nav.open { display: flex; }
+    .site-nav a { padding: 12px 14px; min-height: 44px; }
+
+    .hero { margin-top: -80px; min-height: 800px; }
+    .hero-inner { padding-top: 130px; }
+    .hero h1 { margin-top: 16px; font-size: 40px; line-height: 1.08; letter-spacing: -0.025em; }
+    .hero-sub { margin-top: 18px; font-size: 16px; }
+    .hero-cta { margin-top: 28px; flex-direction: column; }
+    .hero-foot { display: none; }
+    .hero-shade { background: linear-gradient(180deg, rgba(7, 10, 18, 0.7) 0%, rgba(7, 10, 18, 0) 70%); }
+
+    .vision { grid-template-columns: 1fr; gap: 24px; }
+    .vision-text { margin-top: 14px; }
+    .layer { padding: 18px 20px; border-radius: 16px; }
+    .layer-tag { font-size: 11px; }
+    .layer-title { font-size: 19px; }
+    .layer-text { font-size: 14px; }
+
+    .engines-title { margin-bottom: 24px; }
+    .products-head { margin: 12px 0 24px; gap: 12px; }
+    .product { min-height: 0; }
+    .product .card-title { font-size: 20px; }
+    .principles-grid { margin-top: 24px; gap: 22px; }
+    .principles-grid h3 { font-size: 18px; }
+
+    .footer-row { flex-direction: column; gap: 10px; padding-top: 24px; padding-bottom: 24px; }
+    .footer-links { flex-direction: column; gap: 10px; }
+  }
+</style>

@@ -1,0 +1,273 @@
+---
+import Base from '../layouts/Base.astro';
+import { POOL } from '../scripts/ledger';
+
+const firstRows = POOL.slice(0, 5).reverse();
+---
+
+<Base
+  title="Ledgerline · The inventory engine for apps that track things in places"
+  description="Ledgerline is a TypeScript inventory engine for React Native and Expo, on SQLite: nested places, an append-only ledger, typed custom fields, search and AI box scan."
+>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a href="#top" class="brand">
+        <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true" fill="none" stroke-width="2" stroke-linecap="round">
+          <path d="M5 8h18" stroke="#F5B544"></path>
+          <path d="M5 14h18" stroke="#F5B544" stroke-opacity="0.65"></path>
+          <path d="M5 20h11" stroke="#F5B544" stroke-opacity="0.35"></path>
+          <circle cx="21" cy="20" r="2.4" fill="#5CE1E6" stroke="none"></circle>
+        </svg>
+        <span class="brand-name">Ledgerline</span>
+        <span class="brand-by">by codetograph</span>
+      </a>
+      <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-menu" data-menu-toggle>
+        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 6h14M3 10h14M3 14h14"></path></svg>
+      </button>
+      <nav id="site-menu" class="site-nav" aria-label="Main">
+        <a href="#features">Features</a>
+        <a href="#scan">Box scan</a>
+        <a href="#roadmap">Roadmap</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="top" class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="label">An engine by codetograph · In development</div>
+          <h1>The inventory engine for apps that track things in places.</h1>
+          <p class="hero-sub">Ledgerline is a TypeScript engine for React Native and Expo, on SQLite. Nested places, an append-only ledger, typed custom fields, search and AI box scan, ready for any inventory app.</p>
+          <div class="hero-cta">
+            <a href="#features" class="btn btn-primary">See what's inside</a>
+            <a href="#scan" class="btn btn-ghost">How box scan works</a>
+          </div>
+          <div class="stack">TypeScript · React Native · Expo · SQLite</div>
+        </div>
+        <div class="ledger" role="img" aria-label="Example ledger of movements: items added, moved, used and adjusted in a garage and attic">
+          <div class="ledger-head" aria-hidden="true"><span>movements</span><span>append-only</span></div>
+          <ol class="ledger-rows" aria-hidden="true" data-ledger>
+            {firstRows.map((r, i) => (
+              <li class:list={['row', { 'row-new': i === 0 }]}>
+                <span class={`verb verb-${r.verb}`}>{r.verb}</span>
+                <span><span class="what">{r.what}</span><span class="where">{r.where}</span></span>
+                <span class="qty">{r.qty}</span>
+              </li>
+            ))}
+          </ol>
+          <div class="ledger-foot" aria-hidden="true"><span>Wood screws in Box A</span><span class="balance">balance 48</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="section">
+      <div class="wrap reveal">
+        <div class="label">01 / What's inside</div>
+        <h2 class="section-title features-title">Everything an inventory app needs at its core.</h2>
+        <div class="features">
+          <div class="feature"><h3>Things and nested places</h3><p>Stock items you count and unique items you track one by one, in places that nest to any depth: house, garage, shelf, box.</p></div>
+          <div class="feature"><h3>An append-only ledger</h3><p>Every add, move, use or adjustment is a new row. Nothing is edited in place, and undo is a reversing movement.</p></div>
+          <div class="feature"><h3>Instant balances</h3><p>Current counts update with every movement in the same transaction, and can be rebuilt from the ledger at any time.</p></div>
+          <div class="feature"><h3>Typed custom fields</h3><p>Each app defines its own types and fields, like a serial number at home or a SKU in a shop, as text, number or date.</p></div>
+          <div class="feature"><h3>Full-text search</h3><p>Search names, field values and places as you type, with AI labels marked unconfirmed until you confirm them.</p></div>
+          <div class="feature feature-ai"><h3>Photos and AI box scan</h3><p>Photos attach to things and places. Scan a box and only the items you confirm reach the ledger.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="scan" class="band">
+      <div class="wrap section reveal">
+        <div class="label label-ai">02 / AI box scan</div>
+        <h2 class="section-title">AI proposes. You confirm. The ledger records.</h2>
+        <p class="muted scan-intro">Recognition runs on a server you plug in through the recognizer interface, so the phone does no heavy work and the engine stays offline-first.</p>
+        <ol class="steps">
+          <li class="step"><span class="step-num">01</span><span><span class="step-title">Photograph a box</span><span class="step-text">The photo is saved on the box.</span></span></li>
+          <li class="step"><span class="step-num">02</span><span><span class="step-title">AI lists what it sees</span><span class="step-text">Proposals wait in a scan session.</span></span></li>
+          <li class="step"><span class="step-num">03</span><span><span class="step-title">You confirm</span><span class="step-text">Some items, all of them, or none.</span></span></li>
+          <li class="step step-final"><span class="step-num">04</span><span><span class="step-title">The ledger records</span><span class="step-text">Only the difference, as movements tagged with the scan.</span></span></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap trust reveal">
+        <div>
+          <div class="label">03 / Built to be trusted</div>
+          <h2 class="section-title">Counts you can check, history you can't lose.</h2>
+        </div>
+        <div class="trust-list">
+          <div><h3>Append-only, enforced by the database</h3><p>SQLite refuses any edit or delete of a movement.</p></div>
+          <div><h3>Verify and rebuild</h3><p>Check every rule and rebuild balances and search straight from the ledger.</p></div>
+          <div><h3>Property tested</h3><p>Random sequences of operations must always leave balances equal to the ledger sum.</p></div>
+          <div><h3>Ready for sync</h3><p>ULID ids, so offline devices can sync later without clashes.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="roadmap" class="roadmap-wrap">
+      <div class="wrap section reveal">
+        <div class="label">04 / Roadmap</div>
+        <div class="roadmap">
+          <div class="plan plan-now">
+            <div class="plan-tag">Version 1</div>
+            <h3>One device, iOS and Android</h3>
+            <ul><li>Ledger, balances and moving boxes</li><li>Types and typed custom fields</li><li>Photo metadata and full-text search</li><li>Recognizer interface and scan confirm</li></ul>
+          </div>
+          <div class="plan">
+            <div class="plan-tag plan-tag-later">Later</div>
+            <h3>Across devices and more</h3>
+            <ul><li>Sync, through codetograph's separate sync engine</li><li>Web support</li><li>React hooks for apps</li><li>Units, decimal quantities and semantic search</li></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <span>Ledgerline is an engine by <a href="https://codetograph.com">codetograph</a></span>
+      <span>© 2026 codetograph</span>
+    </div>
+  </footer>
+</Base>
+
+<script>
+  import { startLedger } from '../scripts/ledger';
+  const list = document.querySelector<HTMLElement>('[data-ledger]');
+  if (list) startLedger(list);
+</script>
+
+<style is:global>
+  .ledger-rows { list-style: none; margin: 0; padding: 8px 0; }
+  .ledger-rows .row { display: grid; grid-template-columns: 96px minmax(0, 1fr) 64px; gap: 14px; align-items: baseline; padding: 14px 22px; border-bottom: 1px solid #141a2b; }
+  .ledger-rows .row:last-child { border-bottom: 0; }
+  .ledger-rows .row-new { background: rgba(245, 181, 68, 0.07); animation: slide-in 0.6s ease-out; }
+  .ledger-rows .verb { font-family: var(--mono); font-size: 13px; }
+  .ledger-rows .verb-added { color: var(--accent); }
+  .ledger-rows .verb-moved { color: var(--accent-2); }
+  .ledger-rows .verb-used { color: #c9a7ff; }
+  .ledger-rows .verb-adjusted { color: var(--body); }
+  .ledger-rows .verb-removed { color: #ff8a7a; }
+  .ledger-rows .what { display: block; font-weight: 500; }
+  .ledger-rows .where { display: block; font-size: 14px; color: var(--muted); }
+  .ledger-rows .qty { font-family: var(--mono); font-size: 14px; text-align: right; }
+  @keyframes slide-in { from { opacity: 0.3; transform: translateY(-8px); } }
+  @media (max-width: 720px) {
+    .ledger-rows .row { grid-template-columns: 74px minmax(0, 1fr) 40px; gap: 10px; padding: 12px 16px; }
+    .ledger-rows .verb { font-size: 12px; }
+    .ledger-rows .what { font-size: 14px; }
+    .ledger-rows .where { font-size: 13px; }
+    .ledger-rows .qty { font-size: 13px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ledger-rows .row-new { animation: none; }
+  }
+</style>
+
+<style>
+  .site-header { position: relative; z-index: 3; }
+  .header-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 24px; padding-bottom: 24px; }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .brand-name { font-family: var(--display); font-weight: 700; font-size: 20px; }
+  .brand-by { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+  .site-nav { display: flex; align-items: center; gap: 28px; font-size: 15px; }
+  .menu-btn { display: none; width: 44px; height: 44px; border-radius: 12px; border: 1px solid var(--line); background: transparent; color: var(--text); align-items: center; justify-content: center; cursor: pointer; }
+
+  .hero { border-bottom: 1px solid var(--line-soft); background-image: repeating-linear-gradient(to bottom, rgba(245, 181, 68, 0) 0, rgba(245, 181, 68, 0) 47px, rgba(245, 181, 68, 0.07) 47px, rgba(245, 181, 68, 0.07) 48px); }
+  .hero-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(440px, 1fr)); gap: 56px; align-items: center; padding-top: 96px; padding-bottom: 112px; }
+  .hero h1 { margin-top: 20px; font-size: 60px; line-height: 1.06; letter-spacing: -0.03em; }
+  .hero-sub { margin-top: 24px; font-size: 19px; color: var(--body); }
+  .hero-cta { margin-top: 36px; display: flex; gap: 14px; flex-wrap: wrap; }
+  .stack { margin-top: 32px; font-family: var(--mono); font-size: 13px; color: var(--muted); }
+
+  .ledger { border-radius: 22px; border: 1px solid var(--line); background: var(--surface); overflow: hidden; }
+  .ledger-head { padding: 16px 22px; border-bottom: 1px solid var(--line-soft); display: flex; justify-content: space-between; font-family: var(--mono); font-size: 13px; color: var(--muted); }
+  .ledger-foot { padding: 16px 22px; display: flex; justify-content: space-between; font-size: 14px; color: var(--body); background: var(--deep); border-top: 1px solid var(--line-soft); }
+  .balance { font-family: var(--mono); color: var(--accent); }
+
+  .features-title { max-width: 760px; margin-bottom: 48px; }
+  .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 20px; }
+  .feature { padding: 30px; border-radius: 20px; border: 1px solid var(--line); background: var(--surface); }
+  .feature h3 { font-size: 21px; font-weight: 600; letter-spacing: -0.01em; }
+  .feature p { margin-top: 10px; color: var(--body); font-size: 15px; }
+  .feature-ai { border-color: var(--accent-2); background: rgba(92, 225, 230, 0.06); }
+
+  .label-ai { color: var(--accent-2); }
+  .scan-intro { margin: 12px 0 48px; max-width: 640px; }
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+  .step { display: flex; flex-direction: column; gap: 8px; padding: 26px; border-radius: 18px; border: 1px solid var(--line); background: var(--surface); }
+  .step-num { font-family: var(--mono); font-size: 28px; color: var(--accent-2); }
+  .step-title { display: block; font-family: var(--display); font-size: 19px; font-weight: 600; }
+  .step-text { display: block; margin-top: 6px; color: var(--body); font-size: 15px; }
+  .step-final { border-color: var(--accent); background: rgba(245, 181, 68, 0.06); }
+  .step-final .step-num { color: var(--accent); }
+
+  .trust { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 64px; }
+  .trust-list { display: flex; flex-direction: column; gap: 24px; }
+  .trust-list > div { padding-bottom: 24px; border-bottom: 1px solid var(--line-soft); }
+  .trust-list > div:last-child { padding-bottom: 0; border-bottom: 0; }
+  .trust-list h3 { font-size: 19px; font-weight: 600; letter-spacing: -0.01em; }
+  .trust-list p { margin-top: 6px; color: var(--body); font-size: 15px; }
+
+  .roadmap-wrap { border-top: 1px solid var(--line-soft); }
+  .roadmap { margin-top: 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 20px; }
+  .plan { padding: 32px; border-radius: 20px; border: 1px solid var(--line); background: var(--surface); }
+  .plan-now { border-color: var(--accent); background: rgba(245, 181, 68, 0.05); }
+  .plan-tag { font-family: var(--mono); font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+  .plan-tag-later { color: var(--muted); }
+  .plan h3 { margin-top: 6px; font-size: 24px; font-weight: 600; letter-spacing: -0.01em; }
+  .plan ul { margin: 16px 0 0; padding-left: 20px; color: var(--body); font-size: 15px; line-height: 1.9; }
+
+  .site-footer { border-top: 1px solid var(--line-soft); }
+  .footer-row { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; padding-top: 32px; padding-bottom: 32px; font-size: 14px; color: var(--muted); }
+  .footer-row a { color: var(--body); }
+
+  @media (max-width: 720px) {
+    .header-row { padding-top: 18px; padding-bottom: 18px; }
+    .brand-name { font-size: 18px; }
+    .brand-by { display: none; }
+    .menu-btn { display: flex; }
+    .site-nav { display: none; position: absolute; top: 72px; left: 20px; right: 20px; flex-direction: column; align-items: stretch; gap: 0; padding: 8px; border-radius: 16px; border: 1px solid var(--line); background: var(--surface); }
+    .site-nav.open { display: flex; }
+    .site-nav a { padding: 12px 14px; min-height: 44px; }
+
+    .hero { background-image: repeating-linear-gradient(to bottom, rgba(245, 181, 68, 0) 0, rgba(245, 181, 68, 0) 39px, rgba(245, 181, 68, 0.07) 39px, rgba(245, 181, 68, 0.07) 40px); }
+    .hero-grid { grid-template-columns: 1fr; gap: 28px; padding-top: 40px; padding-bottom: 56px; }
+    .hero .label { font-size: 11px; }
+    .hero h1 { margin-top: 14px; font-size: 36px; line-height: 1.1; letter-spacing: -0.025em; }
+    .hero-sub { margin-top: 16px; font-size: 16px; }
+    .hero-cta { margin-top: 24px; flex-direction: column; gap: 12px; }
+    .stack { display: none; }
+    .ledger { border-radius: 18px; }
+    .ledger-head { padding: 12px 16px; font-size: 12px; }
+    .ledger-foot { padding: 12px 16px; font-size: 13px; }
+
+    .features-title { margin-bottom: 24px; }
+    .features { grid-template-columns: 1fr; gap: 12px; }
+    .feature { padding: 20px; border-radius: 16px; }
+    .feature h3 { font-size: 18px; }
+    .feature p { margin-top: 6px; font-size: 14px; }
+
+    .scan-intro { margin: 10px 0 24px; font-size: 15px; }
+    .steps { grid-template-columns: 1fr; gap: 10px; }
+    .step { flex-direction: row; gap: 14px; padding: 18px; border-radius: 14px; }
+    .step-num { font-size: 20px; }
+    .step-title { font-family: var(--sans); font-size: 16px; }
+    .step-text { margin-top: 0; font-size: 14px; }
+
+    .trust { grid-template-columns: 1fr; gap: 24px; }
+    .trust-list { gap: 18px; }
+    .trust-list > div { padding-bottom: 18px; }
+    .trust-list h3 { font-family: var(--sans); font-size: 16px; }
+    .trust-list p { font-size: 14px; }
+
+    .roadmap { grid-template-columns: 1fr; gap: 12px; margin-top: 20px; }
+    .plan { padding: 22px; border-radius: 16px; }
+    .plan-tag { font-size: 12px; }
+    .plan h3 { font-size: 20px; }
+    .plan ul { margin-top: 10px; padding-left: 18px; font-size: 14px; }
+
+    .footer-row { flex-direction: column; gap: 8px; padding-top: 24px; padding-bottom: 24px; }
+  }
+</style>
