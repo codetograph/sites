@@ -36,7 +36,7 @@ p { margin: 0; }
 .wrap { max-width: 1240px; margin: 0 auto; padding: 0 40px; }
 .label { font-family: var(--mono); font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); }
 .muted { color: var(--body); }
-.section { padding: 120px 0; }
+.section { padding-block: 120px; }
 .section-title { margin-top: 16px; font-size: 44px; line-height: 1.1; }
 .band { background: var(--deep); border-top: 1px solid var(--line-soft); border-bottom: 1px solid var(--line-soft); }
 
@@ -61,7 +61,7 @@ p { margin: 0; }
 @media (max-width: 720px) {
   body { font-size: 16px; }
   .wrap { padding: 0 20px; }
-  .section { padding: 64px 0; }
+  .section { padding-block: 64px; }
   .section-title { font-size: 30px; line-height: 1.15; }
   .label { font-size: 12px; }
   .card { padding: 24px; border-radius: 18px; }
