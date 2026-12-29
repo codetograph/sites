@@ -5,9 +5,9 @@ Four static Astro sites, built with pnpm and hosted on Netlify.
 | Folder | Site |
 | --- | --- |
 | `apps/codetograph` | codetograph.com |
-| `apps/ledgerline` | ledgerline.codetograph.com |
-| `apps/datum` | datum.codetograph.com |
-| `apps/enclave` | enclave.codetograph.com |
+| `apps/ledgerline` | tupledger.codetograph.com |
+| `apps/datum` | rakasync.codetograph.com |
+| `apps/enclave` | pirilock.codetograph.com |
 
 TupLedger was called Ledgerline, RakaSync was called Datum and PiriLock was called Enclave. The folders and Netlify projects keep the old names.
 

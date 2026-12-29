@@ -9,3 +9,10 @@
   for = "/_astro/*"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
+
+# The old address forwards to the new one, page for page.
+[[redirects]]
+  from = "https://ledgerline.codetograph.com/*"
+  to = "https://tupledger.codetograph.com/:splat"
+  status = 301
+  force = true

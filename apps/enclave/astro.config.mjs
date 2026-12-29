@@ -1,5 +1,5 @@
 import { defineConfig } from 'astro/config';
 
 export default defineConfig({
-  site: 'https://enclave.codetograph.com',
+  site: 'https://pirilock.codetograph.com',
 });
