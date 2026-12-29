@@ -185,6 +185,13 @@ p { margin: 0; }
   .js .reveal { opacity: 1; transform: none; transition: none; }
 }
 
+/* Product logo. Width follows the file's own ratio, so it never stretches. */
+.brand-mark { display: block; flex: none; height: 40px; width: auto; }
+.hero-mark { display: block; height: 96px; width: auto; margin-bottom: 28px; }
+@media (max-width: 720px) {
+  .hero-mark { height: 72px; margin-bottom: 20px; }
+}
+
 /* Developers section (/docs) */
 .docs-banner { background: rgba(215, 96, 251, 0.1); border-bottom: 1px solid rgba(215, 96, 251, 0.35); }
 .docs-banner-row { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; padding-top: 10px; padding-bottom: 10px; font-size: 14px; }
@@ -192,6 +199,7 @@ p { margin: 0; }
 .docs-header { border-bottom: 1px solid var(--line-soft); }
 .docs-header-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding-top: 18px; padding-bottom: 18px; }
 .docs-header .brand { display: flex; align-items: center; gap: 10px; }
+.docs-header .brand-mark { height: 36px; }
 .docs-header .brand-name { font-family: var(--display); font-weight: 700; font-size: 19px; }
 .docs-header .brand-by { font-family: var(--mono); font-size: 12px; color: var(--muted); }
 .docs-top-nav { display: flex; gap: 28px; font-size: 15px; }

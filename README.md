@@ -38,6 +38,14 @@ Both settings also live in each app's `netlify.toml`.
 
 RakaSync, PiriLock and TupLedger each have a docs area at `/docs`, written in Markdown under `src/pages/docs/` with the shared `src/layouts/Docs.astro` layout. The sidebar comes from each app's `src/docs-nav.ts`; add a page there when you add a file.
 
+## Logos
+
+- codetograph keeps its own logo (`apps/codetograph/public/logo.png` and its favicons). Product logos never replace it.
+- Each product site has its logo at `public/logo.svg`. It shows in the header, the hero and the docs header. `favicon.svg`, `favicon-32x32.png` and `apple-touch-icon.png` are the same artwork centred on a square.
+- The product cards on codetograph.com use copies in `apps/codetograph/public/products/`. When a logo changes, change both.
+- Load a logo with `<img>`, never inline: every file uses the same `title` and `product-gradient` ids. Set its height and leave the width automatic so it keeps its shape. Don't recolor it.
+- The sites have a dark theme only. The logos also read on white, for light browser tabs.
+
 ## Motion
 
 - codetograph: the hero's neural orb (glowing nodes and links with light pulses) is drawn on a canvas. It shows one still frame under Reduce Motion, pauses when off screen or in a background tab, and draws fewer nodes on phones.

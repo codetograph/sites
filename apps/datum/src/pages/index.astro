@@ -9,11 +9,7 @@ import Base from '../layouts/Base.astro';
   <header class="site-header">
     <div class="wrap header-row">
       <a href="#top" class="brand">
-        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
-          <circle cx="7" cy="14" r="4" fill="#00CDFF"></circle>
-          <circle cx="21" cy="14" r="4" fill="#998CFD"></circle>
-          <path d="M11 11c2-3 4-3 6 0M17 17c-2 3-4 3-6 0" stroke="#E9F1F4" stroke-width="1.6" stroke-linecap="round"></path>
-        </svg>
+        <img src="/logo.svg" width="36" height="40" alt="RakaSync logo" class="brand-mark" />
         <span class="brand-name">RakaSync</span>
         <span class="brand-by">by codetograph</span>
       </a>
@@ -33,6 +29,7 @@ import Base from '../layouts/Base.astro';
     <section id="top" class="hero">
       <div class="wrap hero-grid">
         <div>
+          <img src="/logo.svg" width="86" height="96" alt="" class="hero-mark" />
           <div class="label">An engine by codetograph · In development</div>
           <h1>Offline sync for local-first apps, with nothing lost.</h1>
           <p class="hero-sub">RakaSync is a TypeScript sync engine with a small server. Each app keeps its own SQLite database. RakaSync carries the changes between devices and merges them field by field, so two people editing offline both keep their work.</p>
