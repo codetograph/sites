@@ -24,7 +24,7 @@ const next = index >= 0 ? items[index + 1] : undefined;
   <header class="docs-header">
     <div class="wrap docs-header-row">
       <a href="/" class="brand">
-        <Fragment set:html={brand.mark} />
+        <img src={brand.logo} width="32" height="36" alt={`${brand.name} logo`} class="brand-mark" />
         <span class="brand-name">{brand.name}</span>
         <span class="brand-by">by codetograph</span>
       </a>

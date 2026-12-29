@@ -13,11 +13,7 @@ import Base from '../layouts/Base.astro';
   <header class="site-header">
     <div class="wrap header-row">
       <a href="#top" class="brand">
-        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
-          <path d="M14 3l9 4v6c0 6-4 10-9 12-5-2-9-6-9-12V7z" stroke="#998CFD" stroke-width="1.8" stroke-linejoin="round"></path>
-          <rect x="10" y="12" width="8" height="6" rx="1.5" fill="#D760FB"></rect>
-          <path d="M11.5 12v-1.5a2.5 2.5 0 015 0V12" stroke="#D760FB" stroke-width="1.6"></path>
-        </svg>
+        <img src="/logo.svg" width="36" height="40" alt="PiriLock logo" class="brand-mark" />
         <span class="brand-name">PiriLock</span>
         <span class="brand-by">by codetograph</span>
       </a>
@@ -37,6 +33,7 @@ import Base from '../layouts/Base.astro';
     <section id="top" class="hero">
       <div class="wrap hero-grid">
         <div>
+          <img src="/logo.svg" width="86" height="96" alt="" class="hero-mark" />
           <div class="label">Open source · Post-quantum · Early preview</div>
           <h1>End-to-end encryption for local-first apps.</h1>
           <p class="hero-sub">PiriLock seals every sync change on the device, so the sync server only ever stores ciphertext. Its key exchange is post-quantum from day one, and it drops into your sync engine instead of replacing it.</p>
