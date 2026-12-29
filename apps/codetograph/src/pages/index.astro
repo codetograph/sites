@@ -25,7 +25,7 @@ import Base from '../layouts/Base.astro';
 
   <main>
     <section id="top" class="hero">
-      <canvas class="hero-wave" aria-hidden="true" data-wave></canvas>
+      <canvas class="hero-wave" aria-hidden="true" data-orb></canvas>
       <div class="hero-shade" aria-hidden="true"></div>
       <div class="wrap hero-inner">
         <div class="label">SaaS · Engines · AI</div>
@@ -140,9 +140,9 @@ import Base from '../layouts/Base.astro';
 </Base>
 
 <script>
-  import { startWave } from '../scripts/wave';
-  const canvas = document.querySelector<HTMLCanvasElement>('[data-wave]');
-  if (canvas) startWave(canvas);
+  import { startOrb } from '../scripts/orb';
+  const canvas = document.querySelector<HTMLCanvasElement>('[data-orb]');
+  if (canvas) startOrb(canvas);
 </script>
 
 <style>
