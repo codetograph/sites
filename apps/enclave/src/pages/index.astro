@@ -1,0 +1,187 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base
+  title="Enclave by codetograph · End-to-end encryption for local-first apps"
+  description="Enclave seals every sync change on the device, so the sync server only ever stores ciphertext. Post-quantum key exchange, open source under Apache-2.0. Early preview."
+>
+  <div class="preview">
+    <div class="wrap preview-row"><span class="preview-tag">Early preview</span><span>Enclave is experimental. Don't trust it with real data until the outside security review, which comes before 1.0.</span></div>
+  </div>
+
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a href="#top" class="brand">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <path d="M14 3l9 4v6c0 6-4 10-9 12-5-2-9-6-9-12V7z" stroke="#998CFD" stroke-width="1.8" stroke-linejoin="round"></path>
+          <rect x="10" y="12" width="8" height="6" rx="1.5" fill="#D760FB"></rect>
+          <path d="M11.5 12v-1.5a2.5 2.5 0 015 0V12" stroke="#D760FB" stroke-width="1.6"></path>
+        </svg>
+        <span class="brand-name">Enclave</span>
+        <span class="brand-by">by codetograph</span>
+      </a>
+      <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-menu" data-menu-toggle>
+        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 6h14M3 10h14M3 14h14"></path></svg>
+      </button>
+      <nav id="site-menu" class="site-nav" aria-label="Main">
+        <a href="#how">How it works</a>
+        <a href="#sees">What the server sees</a>
+        <a href="#status">Where it stands</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="top" class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="label">Open source · Post-quantum · Early preview</div>
+          <h1>End-to-end encryption for local-first apps.</h1>
+          <p class="hero-sub">Enclave seals every sync change on the device, so the sync server only ever stores ciphertext. Its key exchange is post-quantum from day one, and it drops into your sync engine instead of replacing it.</p>
+          <div class="hero-cta">
+            <a href="#how" class="btn btn-primary">See how it works</a>
+            <a href="#sees" class="btn btn-ghost">What the server sees</a>
+          </div>
+          <div class="stack">TypeScript · React Native · Apache-2.0</div>
+        </div>
+
+        <div class="sealed" role="img" aria-label="A sealed sync change: routing fields the server can read, and the data itself as ciphertext">
+          <div class="sealed-head" aria-hidden="true"><span>sealed change</span><span>what the server stores</span></div>
+          <dl class="fields" aria-hidden="true">
+            <div><dt>space</dt><dd>sp_7f3a…</dd></div>
+            <div><dt>epoch</dt><dd>4</dd></div>
+            <div><dt>change id</dt><dd>01JH8Q…</dd></div>
+            <div><dt>device</dt><dd>dv_c21e…</dd></div>
+          </dl>
+          <div class="cipher" aria-hidden="true">
+            <div class="cipher-label">ciphertext · XChaCha20-Poly1305</div>
+            <div class="cipher-text">9f2c 41e8 b07a 5d13 c6f9 0e27 8a4b d351 7c90 e2f6 14ab 6d08 f3c7 2e95 a160 bb4d</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap reveal">
+        <div class="label">01 / What it does</div>
+        <h2 class="section-title title-wide">Privacy as a feature, without a crypto team.</h2>
+        <div class="features">
+          <div class="feature"><h3>Seals every change</h3><p>Encryption happens before a change enters the outbox and after it is pulled. Plaintext never leaves the device.</p></div>
+          <div class="feature feature-violet"><h3>Post-quantum from day one</h3><p>Hybrid keys pair X25519 with ML-KEM-768 and Ed25519 with ML-DSA-65, so an attacker has to break both.</p></div>
+          <div class="feature"><h3>Your devices hold the keys</h3><p>Keys live in the phone's secure storage. A new device joins by scanning a QR code on one you already have.</p></div>
+          <div class="feature"><h3>Recovery built in</h3><p>A passkey-protected backup is the main path, with a printed recovery code as the fallback.</p></div>
+          <div class="feature"><h3>Drops into your sync</h3><p>Two calls, seal on push and open on pull. First built for <a href="https://datum.codetograph.com">Datum</a>, codetograph's sync engine.</p></div>
+          <div class="feature"><h3>Open source</h3><p>The SDK, the protocol spec, test vectors and a self-hostable key directory, under Apache-2.0.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="how" class="band">
+      <div class="wrap section reveal">
+        <div class="label">02 / How it works</div>
+        <h2 class="section-title">Four layers of keys, none on the server.</h2>
+        <ol class="steps keys">
+          <li class="step"><span class="step-tag">1 · Person</span><span class="step-title">Identity key</span><span class="step-text">The root of trust. It signs each of your devices into your account.</span></li>
+          <li class="step"><span class="step-tag">2 · Device</span><span class="step-title">Device key</span><span class="step-text">Receives the keys for your data and signs what the device sends.</span></li>
+          <li class="step"><span class="step-tag">3 · Space</span><span class="step-title">Space key</span><span class="step-text">One per dataset, like a household inventory. It rotates when a device is removed.</span></li>
+          <li class="step step-violet"><span class="step-tag">4 · Change</span><span class="step-title">Per-change key</span><span class="step-text">Derived for each change and never stored.</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="sees" class="section">
+      <div class="wrap reveal">
+        <div class="label">03 / What the server sees</div>
+        <h2 class="section-title">Plain about what it hides, and what it can't.</h2>
+        <div class="table-box">
+          <table class="table">
+            <thead><tr><th scope="col" style="width: 50%">The server can see</th><th scope="col" style="width: 50%">The server can't see</th></tr></thead>
+            <tbody>
+              <tr><td class="dim">Which devices sync, when, and how much</td><td>Names, counts, prices or any other field</td></tr>
+              <tr><td class="dim">Which devices hold a key for which space</td><td>The keys themselves</td></tr>
+              <tr><td class="dim">That two records share a unique value like a SKU</td><td>What that value is</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="limits">Enclave protects against a breached or curious server, a leaked database, and data harvested now to decrypt later. It can't protect an unlocked device or data a removed device already synced.</p>
+      </div>
+    </section>
+
+    <section class="top-line">
+      <div class="wrap section trust reveal">
+        <div>
+          <div class="label">04 / Built carefully</div>
+          <h2 class="section-title">No homemade crypto.</h2>
+        </div>
+        <div class="trust-list">
+          <div><h3>Standard building blocks only</h3><p>Published algorithms and constructions, using platform crypto first.</p></div>
+          <div><h3>Spec before code</h3><p>A written protocol and threat model, with test vectors anyone can check.</p></div>
+          <div><h3>Outside review before 1.0</h3><p>Every release stays marked experimental until an independent security review.</p></div>
+          <div><h3>Offline rotation handled</h3><p>Devices keep the keys from both sides of a clash, so no change becomes unreadable.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="status" class="top-line">
+      <div class="wrap section reveal">
+        <div class="label">05 / Where it stands</div>
+        <div class="roadmap">
+          <div class="plan plan-now">
+            <div class="plan-tag">Version 1 · Building now</div>
+            <h3>Your own devices</h3>
+            <ul><li>Sealed sync changes</li><li>QR device pairing</li><li>Passkey and recovery code</li></ul>
+          </div>
+          <div class="plan">
+            <div class="plan-tag plan-tag-later">Version 2</div>
+            <h3>Sharing between people</h3>
+            <ul><li>Invites and access to shared spaces</li><li>Removing a member rotates the keys</li></ul>
+          </div>
+          <div class="plan plan-dashed">
+            <div class="plan-tag plan-tag-later">Later</div>
+            <h3>Hosted services</h3>
+            <ul><li>Hosted backup and recovery</li><li>Team device management</li><li>A free scanner for old crypto in your code</li><li>Ledgerline syncing encrypted through Datum</li></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <span>Enclave by <a href="https://codetograph.com">codetograph</a></span>
+      <span>© 2026 codetograph</span>
+    </div>
+  </footer>
+</Base>
+
+<style>
+  .preview { background: rgba(215, 96, 251, 0.1); border-bottom: 1px solid rgba(215, 96, 251, 0.35); }
+  .preview-row { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; padding-top: 12px; padding-bottom: 12px; font-size: 14px; }
+  .preview-tag { font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #e7a6fd; }
+
+  .feature-violet { border-color: var(--accent); background: rgba(153, 140, 253, 0.06); }
+  .step-violet { border-color: var(--accent); background: rgba(153, 140, 253, 0.06); }
+  .keys { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  .plan-now { background: rgba(153, 140, 253, 0.06); }
+  .limits { margin-top: 20px; max-width: 760px; color: var(--muted); font-size: 15px; }
+
+  .sealed { border: 1px solid var(--line); border-radius: 22px; background: var(--surface); overflow: hidden; }
+  .sealed-head { padding: 16px 22px; border-bottom: 1px solid var(--line-soft); display: flex; justify-content: space-between; gap: 12px; font-family: var(--mono); font-size: 13px; color: var(--muted); }
+  .fields { margin: 0; padding: 10px 22px; font-family: var(--mono); font-size: 14px; line-height: 2.1; }
+  .fields div { display: flex; justify-content: space-between; gap: 12px; }
+  .fields dt { color: var(--muted); }
+  .fields dd { margin: 0; }
+  .cipher { margin: 0 22px 22px; padding: 16px 18px; border-radius: 14px; border: 1px solid var(--accent); background: rgba(153, 140, 253, 0.08); }
+  .cipher-label { font-family: var(--mono); font-size: 12px; color: #c4bcfe; }
+  .cipher-text { margin-top: 8px; font-family: var(--mono); font-size: 13px; color: var(--body); word-break: break-all; }
+
+  @media (max-width: 720px) {
+    .preview-row { font-size: 13px; }
+    .sealed { border-radius: 18px; }
+    .sealed-head { padding: 12px 16px; font-size: 12px; }
+    .fields { padding: 8px 16px; font-size: 13px; }
+    .cipher { margin: 0 16px 16px; }
+    .cipher-text { font-size: 12px; }
+  }
+</style>

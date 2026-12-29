@@ -1,0 +1,180 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base
+  title="Datum · Offline sync for local-first apps"
+  description="Datum is a TypeScript sync engine with a small server. Each app keeps its own SQLite database; Datum carries changes between devices and merges them field by field."
+>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a href="#top" class="brand">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <circle cx="7" cy="14" r="4" fill="#00CDFF"></circle>
+          <circle cx="21" cy="14" r="4" fill="#998CFD"></circle>
+          <path d="M11 11c2-3 4-3 6 0M17 17c-2 3-4 3-6 0" stroke="#E9F1F4" stroke-width="1.6" stroke-linecap="round"></path>
+        </svg>
+        <span class="brand-name">Datum</span>
+        <span class="brand-by">by codetograph</span>
+      </a>
+      <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-menu" data-menu-toggle>
+        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 6h14M3 10h14M3 14h14"></path></svg>
+      </button>
+      <nav id="site-menu" class="site-nav" aria-label="Main">
+        <a href="#how">How it works</a>
+        <a href="#merge">Merge rules</a>
+        <a href="#status">Where it stands</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="top" class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="label">An engine by codetograph · In development</div>
+          <h1>Offline sync for local-first apps, with nothing lost.</h1>
+          <p class="hero-sub">Datum is a TypeScript sync engine with a small server. Each app keeps its own SQLite database. Datum carries the changes between devices and merges them field by field, so two people editing offline both keep their work.</p>
+          <div class="hero-cta">
+            <a href="#how" class="btn btn-primary">See how it works</a>
+            <a href="#merge" class="btn btn-ghost">The merge rules</a>
+          </div>
+          <div class="stack">TypeScript · SQLite · Hono · Postgres</div>
+        </div>
+
+        <div class="sync" role="img" aria-label="Two offline phones send their changes through a server and end with the same data">
+          <div class="phones" aria-hidden="true">
+            <div class="phone">
+              <div class="phone-head"><span>phone A</span><span class="offline">offline</span></div>
+              <div class="ops"><div><span class="op-a">set</span> drill.name "Cordless drill"</div><div><span class="op-a">add</span> used 2 · garage</div></div>
+            </div>
+            <div class="phone">
+              <div class="phone-head"><span>phone B</span><span class="offline">offline</span></div>
+              <div class="ops"><div><span class="op-b">set</span> drill.price 89</div><div><span class="op-b">add</span> received 5 · garage</div></div>
+            </div>
+          </div>
+          <div class="feed" aria-hidden="true"><span>server · one ordered feed</span><span class="feed-seq">seq 4117 → 4120</span></div>
+          <div class="result" aria-hidden="true">
+            <div class="result-head">both phones, after sync</div>
+            <div class="result-row"><span class="result-name">Cordless drill · $89</span><span class="result-bal">balance 13</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap reveal">
+        <div class="label">01 / What it does</div>
+        <h2 class="section-title title-wide">Sync that fits the app you already have.</h2>
+        <div class="features">
+          <div class="feature"><h3>Your tables stay yours</h3><p>Apps register collections and keep their own schema. Datum only adds its own bookkeeping tables beside them.</p></div>
+          <div class="feature"><h3>Changes, not snapshots</h3><p>Each change says what happened, recorded in the same transaction as the app's own write, so nothing is saved without being queued.</p></div>
+          <div class="feature"><h3>Field-by-field merge</h3><p>A newer edit to one field never wipes another device's edit to a different field.</p></div>
+          <div class="feature"><h3>One ordered feed</h3><p>Devices pull everything after their cursor, so a movement never arrives before the thing it belongs to.</p></div>
+          <div class="feature"><h3>Workspaces, stores and roles</h3><p>A device only receives the stores its user may see, and the server checks every change against the sender's role.</p></div>
+          <div class="feature feature-hi"><h3>Ready for end-to-end encryption</h3><p>A pluggable codec seals each change before it leaves the device. With <a href="https://enclave.codetograph.com">Enclave</a>, the server stores only ciphertext.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="how" class="band">
+      <div class="wrap section reveal">
+        <div class="label">02 / How a change travels</div>
+        <h2 class="section-title">Write offline. Sync when you can.</h2>
+        <ol class="steps">
+          <li class="step"><span class="step-num">01</span><span class="step-title">Write locally</span><span class="step-text">The app saves its row and Datum queues the change in one transaction.</span></li>
+          <li class="step"><span class="step-num">02</span><span class="step-title">Push</span><span class="step-text">After a write, every minute, or on Sync now. Retries never apply a change twice.</span></li>
+          <li class="step"><span class="step-num">03</span><span class="step-title">Server checks</span><span class="step-text">Sign-in, scope and role, then a place in the feed in commit order.</span></li>
+          <li class="step"><span class="step-num">04</span><span class="step-title">Pull</span><span class="step-text">Other devices fetch everything after their cursor.</span></li>
+          <li class="step step-hi"><span class="step-num">05</span><span class="step-title">Merge</span><span class="step-text">Each kind of data has one rule, so every device lands on the same result.</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="merge" class="section">
+      <div class="wrap reveal">
+        <div class="label">03 / Merge rules</div>
+        <h2 class="section-title">No app writes its own merge code.</h2>
+        <p class="muted intro">Each collection declares what kind of data it holds, and the kind decides how changes merge.</p>
+        <div class="table-box">
+          <table class="table">
+            <thead><tr><th scope="col" style="width: 24%">Data kind</th><th scope="col" style="width: 30%">Example</th><th scope="col" style="width: 46%">Rule</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Ledger entries</th><td class="dim">Items added, moved, used</td><td>Kept from every device. They never conflict.</td></tr>
+              <tr><th scope="row">Stock counts</th><td class="dim">"I counted 8 on this shelf"</td><td>The latest count sets the base and later movements add on top.</td></tr>
+              <tr><th scope="row">Descriptive fields</th><td class="dim">Names, prices, custom fields</td><td>The newest edit wins per field. The other value is kept so it can be put back.</td></tr>
+              <tr><th scope="row">Places</th><td class="dim">A box moved into another box</td><td>Every device rebuilds the same tree, and a move that would loop is skipped and flagged.</td></tr>
+              <tr><th scope="row">Derived data</th><td class="dim">Balances, search index</td><td>Never synced. Each device rebuilds it from synced data.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="top-line">
+      <div class="wrap section trust reveal">
+        <div>
+          <div class="label">04 / Built to be trusted</div>
+          <h2 class="section-title">Every device ends up with the same data.</h2>
+        </div>
+        <div class="trust-list">
+          <div><h3>Simulated devices</h3><p>Random edits, dropped connections and shuffled delivery across up to five devices, checked until every one matches.</p></div>
+          <div><h3>Nothing skipped, nothing doubled</h3><p>The feed follows commit order, and every change has its own id.</p></div>
+          <div><h3>Bad data never stalls sync</h3><p>A change that can't apply waits in a conflicts list while the rest keeps flowing.</p></div>
+          <div><h3>Honest about offline limits</h3><p>When two offline devices sell the last units, both sales are kept and the count is flagged for a person to check.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="status" class="top-line">
+      <div class="wrap section reveal">
+        <div class="label">05 / Where it stands</div>
+        <div class="roadmap">
+          <div class="plan plan-now">
+            <div class="plan-tag">Version 1 · In development</div>
+            <h3>Engine, server and first app</h3>
+            <ul><li>Client library and merge rules</li><li>Sync server on Postgres</li><li>Accounts and devices</li></ul>
+          </div>
+          <div class="plan">
+            <div class="plan-tag plan-tag-later">Later</div>
+            <h3>Faster and further</h3>
+            <ul><li>Near-live updates between devices</li><li>Photo and file sync</li><li>Stock split per store</li><li><a href="https://ledgerline.codetograph.com">Ledgerline</a> syncing through Datum</li></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <span>Datum is an engine by <a href="https://codetograph.com">codetograph</a></span>
+      <span>© 2026 codetograph</span>
+    </div>
+  </footer>
+</Base>
+
+<style>
+  .plan-now { background: rgba(0, 205, 255, 0.05); }
+  .plan ul a { color: var(--text); }
+
+  .sync { display: flex; flex-direction: column; gap: 14px; }
+  .phones { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+  .phone { border: 1px solid var(--line); border-radius: 18px; background: var(--surface); padding: 18px 20px; }
+  .phone-head { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 12px; color: var(--muted); }
+  .offline { color: #ffb86b; }
+  .ops { margin-top: 12px; font-family: var(--mono); font-size: 13px; line-height: 1.9; }
+  .op-a { color: var(--accent); }
+  .op-b { color: #d760fb; }
+  .feed { border: 1px solid var(--accent-2); border-radius: 18px; background: var(--accent-2-tint); padding: 16px 20px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; font-family: var(--mono); font-size: 13px; }
+  .feed-seq { color: var(--accent-2); }
+  .result { border: 1px solid var(--line); border-radius: 18px; background: var(--deep); padding: 18px 20px; }
+  .result-head { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+  .result-row { margin-top: 10px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
+  .result-name { font-weight: 500; }
+  .result-bal { font-family: var(--mono); font-size: 14px; color: var(--accent); }
+
+  @media (max-width: 720px) {
+    .phone, .feed, .result { padding: 14px 16px; border-radius: 14px; }
+    .ops { font-size: 12px; }
+  }
+</style>
