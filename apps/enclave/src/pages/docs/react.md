@@ -1,26 +1,26 @@
 ---
 layout: ../../layouts/Docs.astro
 title: React hooks
-description: Hooks from @codetograph/enclave-react for setup, recovery and pairing screens.
+description: Hooks from @codetograph/pirilock-react for setup, recovery and pairing screens.
 lead: One hook for each screen in the setup, recovery and pairing flows, for apps that build their own look.
 ---
 
 ## Provider
 
 ```tsx
-import { EnclaveProvider } from "@codetograph/enclave-react";
+import { PiriLockProvider } from "@codetograph/pirilock-react";
 
-<EnclaveProvider enclave={enclave}>
+<PiriLockProvider piriLock={piriLock}>
   <App />
-</EnclaveProvider>
+</PiriLockProvider>
 ```
 
 ## Hooks
 
 | Hook | For |
 | --- | --- |
-| `useEnclave()` | The client itself |
-| `useEnclaveStatus()` | Which flow to show, with recovery first when it's missing |
+| `usePiriLock()` | The client itself |
+| `usePiriLockStatus()` | Which flow to show, with recovery first when it's missing |
 | `useRecoverySetup()` | The code in 8 groups, the last-group check and the passkey backup |
 | `useNewDevicePairing(label)` | The QR text, polling and the 10-minute expiry |
 | `useAddDevice()` | Scanning, the editable name and the confirm step |

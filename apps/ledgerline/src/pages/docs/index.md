@@ -5,12 +5,10 @@ description: Add TupLedger's inventory engine to an Expo app.
 lead: Track things in nested places on an append-only ledger, in an Expo app on iOS and Android.
 ---
 
-TupLedger was called Ledgerline until December 2026. The package and the names in code still say `ledgerline`.
-
 ## 1. Install
 
 ```bash
-npx expo install @codetograph/ledgerline expo-sqlite expo-crypto
+npx expo install @codetograph/tupledger expo-sqlite expo-crypto
 ```
 
 ## 2. Open the engine
@@ -18,10 +16,10 @@ npx expo install @codetograph/ledgerline expo-sqlite expo-crypto
 Open each database once and share the engine across your app. Two engines on the same file wouldn't take turns writing.
 
 ```ts
-import { createLedgerline } from "@codetograph/ledgerline";
-import { createExpoIds, openExpoDriver } from "@codetograph/ledgerline/expo";
+import { createTupLedger } from "@codetograph/tupledger";
+import { createExpoIds, openExpoDriver } from "@codetograph/tupledger/expo";
 
-const ledgerline = await createLedgerline({
+const tupLedger = await createTupLedger({
   driver: await openExpoDriver("inventory.db"),
   ids: createExpoIds(),
 });
@@ -30,10 +28,10 @@ const ledgerline = await createLedgerline({
 ## 3. Add places and things
 
 ```ts
-const garage = await ledgerline.places.create({ name: "Garage" });
-const box = await ledgerline.places.create({ name: "Box A", parentId: garage.id });
+const garage = await tupLedger.places.create({ name: "Garage" });
+const box = await tupLedger.places.create({ name: "Box A", parentId: garage.id });
 
-const screws = await ledgerline.things.create({
+const screws = await tupLedger.things.create({
   name: "Screws",
   kind: "stock",   // counted; "unique" is one specific item
   placeId: box.id,
@@ -44,14 +42,14 @@ const screws = await ledgerline.things.create({
 ## 4. Record movements and search
 
 ```ts
-await ledgerline.movements.use({ thingId: screws.id, placeId: box.id, quantity: 5 });
+await tupLedger.movements.use({ thingId: screws.id, placeId: box.id, quantity: 5 });
 
-await ledgerline.places.contents(garage.id); // 45 screws, in Box A
-await ledgerline.search.query("scr gar");    // Screws, Garage › Box A
+await tupLedger.places.contents(garage.id); // 45 screws, in Box A
+await tupLedger.search.query("scr gar");    // Screws, Garage › Box A
 ```
 
-Rules the engine enforces fail with a `LedgerlineError` that carries a `code`.
+Rules the engine enforces fail with a `TupLedgerError` that carries a `code`.
 
 ## Testing
 
-`openNodeDriver()` from `@codetograph/ledgerline/node` runs the same engine on Node's built-in SQLite, in memory by default.
+`openNodeDriver()` from `@codetograph/tupledger/node` runs the same engine on Node's built-in SQLite, in memory by default.

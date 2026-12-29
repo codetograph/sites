@@ -1,4 +1,4 @@
-export const pkg = '@codetograph/enclave';
+export const pkg = '@codetograph/pirilock';
 
 export const brand = {
   name: 'PiriLock',

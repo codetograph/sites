@@ -8,10 +8,10 @@ published: false
 
 ## Mount it
 
-`@codetograph/enclave-server` gives Hono routes under `/enclave/v1` to mount on your own server. Your `authenticate` function turns your access token into a vault id; PiriLock never parses tokens itself. Storage is Postgres tables named `enclave_*`.
+`@codetograph/pirilock-server` gives Hono routes under `/pirilock/v1` to mount on your own server. Your `authenticate` function turns your access token into a vault id; PiriLock never parses tokens itself. Storage is Postgres tables named `pirilock_*`.
 
 ```ts
-app.route("/", createEnclaveRoutes({ store, authenticate }));
+app.route("/", createPiriLockRoutes({ store, authenticate }));
 ```
 
 ## Routes

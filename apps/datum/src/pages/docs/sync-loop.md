@@ -8,7 +8,7 @@ lead: SyncLoop decides when a sync cycle runs. Each cycle pushes what's pending,
 ## When it runs
 
 ```ts
-const loop = new SyncLoop(datum, transport, {
+const loop = new SyncLoop(rakaSync, transport, {
   afterWriteMs: 3000,   // wait after a write, so a burst goes in one push
   intervalMs: 60000,    // background interval while the app is open
 });
@@ -29,7 +29,7 @@ Every step is safe to repeat, so a cycle cut short is finished by the next one.
 
 ## The first pull
 
-Until the first full pull finishes, `datum.bootstrapped()` is false. Keep screens read-only until then, so nobody "fixes" a count that only looks like zero.
+Until the first full pull finishes, `rakaSync.bootstrapped()` is false. Keep screens read-only until then, so nobody "fixes" a count that only looks like zero.
 
 ## Signing in
 
@@ -39,4 +39,4 @@ Sign-in is a pluggable step. The passwordless method isn't chosen yet, so the on
 
 ## Restored devices
 
-A device proposes its id at sign-in. If that id is already registered, as happens with a restored backup, the server gives it a new one. Pass it to `datum.adoptDeviceId()`, which parks any unsent changes for the person to reapply.
+A device proposes its id at sign-in. If that id is already registered, as happens with a restored backup, the server gives it a new one. Pass it to `rakaSync.adoptDeviceId()`, which parks any unsent changes for the person to reapply.

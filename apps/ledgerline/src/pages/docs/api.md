@@ -2,10 +2,10 @@
 layout: ../../layouts/Docs.astro
 title: API
 description: Every part of the TupLedger engine.
-lead: createLedgerline returns one engine with a part for each job.
+lead: createTupLedger returns one engine with a part for each job.
 ---
 
-## createLedgerline(options)
+## createTupLedger(options)
 
 | Option | What it is |
 | --- | --- |

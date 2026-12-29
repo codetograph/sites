@@ -8,15 +8,15 @@ lead: Each app defines its own types and fields, like a serial number at home or
 ## Types and fields
 
 ```ts
-const tool = await ledgerline.catalog.createType("Tool");
-const serial = await ledgerline.catalog.defineAttribute({
+const tool = await tupLedger.catalog.createType("Tool");
+const serial = await tupLedger.catalog.defineAttribute({
   typeId: tool.id,
   key: "serial",
   dataType: "text",   // "text", "number" or "date"
 });
 
-await ledgerline.catalog.setThingType(drill.id, tool.id);
-await ledgerline.catalog.setValue({ thingId: drill.id, attributeId: serial.id, value: "DR-2041" });
+await tupLedger.catalog.setThingType(drill.id, tool.id);
+await tupLedger.catalog.setValue({ thingId: drill.id, attributeId: serial.id, value: "DR-2041" });
 ```
 
 Values live in their own table with typed columns, so they can be searched and filtered.
@@ -24,8 +24,8 @@ Values live in their own table with typed columns, so they can be searched and f
 ## Finding things by value
 
 ```ts
-await ledgerline.catalog.findThings(serial.id, { equals: "DR-2041" });
-await ledgerline.catalog.findThings(price.id, { min: 10, max: 50 });
+await tupLedger.catalog.findThings(serial.id, { equals: "DR-2041" });
+await tupLedger.catalog.findThings(price.id, { min: 10, max: 50 });
 ```
 
 ## Removing a field

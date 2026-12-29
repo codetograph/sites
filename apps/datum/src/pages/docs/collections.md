@@ -9,7 +9,7 @@ lead: A collection tells RakaSync what a kind of data is and how its changes mer
 
 | Field | What it is |
 | --- | --- |
-| `name` | Lower-case name, such as `ledgerline.movements` |
+| `name` | Lower-case name, such as `tupledger.movements` |
 | `kind` | `ledger` for immutable facts, `patch` for field-by-field records |
 | `schemaVersion` | The version of the payload shape your app writes |
 | `uniqueFields` | Optional. Fields that must be unique within a scope, such as `sku` |

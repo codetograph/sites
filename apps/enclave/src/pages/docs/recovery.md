@@ -15,9 +15,9 @@ Either one is enough to turn sealing on. Each new vault key is also backed up as
 ## Recovery code
 
 ```ts
-const code = await enclave.createRecoveryCode();
+const code = await piriLock.createRecoveryCode();
 // show it in 8 groups of 4, then ask for the last group back
-const saved = await enclave.confirmRecoveryCode(lastGroup);
+const saved = await piriLock.confirmRecoveryCode(lastGroup);
 ```
 
 The code counts as saved only after the person types its last group back.
@@ -25,7 +25,7 @@ The code counts as saved only after the person types its last group back.
 ## Passkey backup
 
 ```ts
-await enclave.savePasskeyBackup(prfOutput, credentialId);
+await piriLock.savePasskeyBackup(prfOutput, credentialId);
 ```
 
 Passkey PRF support varies by platform and password manager, which is why the recovery code stays as the fallback.
@@ -33,9 +33,9 @@ Passkey PRF support varies by platform and password manager, which is why the re
 ## Restoring on a new device
 
 ```ts
-await enclave.restoreWithRecoveryCode(code, "New iPhone");
+await piriLock.restoreWithRecoveryCode(code, "New iPhone");
 // or
-await enclave.restoreWithPasskey(prfOutput, credentialId, "New iPhone");
+await piriLock.restoreWithPasskey(prfOutput, credentialId, "New iPhone");
 ```
 
 Restoring opens the backup, opens every vault key backup, creates fresh device keys signed with the recovered identity, and registers the device.

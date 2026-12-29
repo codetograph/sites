@@ -1,11 +1,11 @@
 ---
 layout: ../../layouts/Docs.astro
 title: Client API
-description: Everything @codetograph/datum exports, grouped by job.
+description: Everything @codetograph/rakasync exports, grouped by job.
 lead: The functions your app calls to record, apply and sync changes. Types come with the package.
 ---
 
-## createDatum(options)
+## createRakaSync(options)
 
 Opens the engine on your database and runs its migrations.
 
@@ -21,18 +21,18 @@ Opens the engine on your database and runs its migrations.
 
 | Method | What it does |
 | --- | --- |
-| `datum.record(tx, change)` | Queues a change inside your own write |
-| `datum.applyRemote(op)` | Applies a change from another device; anything it can't apply goes to the conflicts list instead of throwing |
-| `datum.conflicts()` | Lists changes that need a person |
-| `datum.bootstrapped()` | True once the first full pull has finished |
-| `datum.adoptDeviceId(id)` | Takes the id the server gives a restored device and parks unsent changes |
+| `rakaSync.record(tx, change)` | Queues a change inside your own write |
+| `rakaSync.applyRemote(op)` | Applies a change from another device; anything it can't apply goes to the conflicts list instead of throwing |
+| `rakaSync.conflicts()` | Lists changes that need a person |
+| `rakaSync.bootstrapped()` | True once the first full pull has finished |
+| `rakaSync.adoptDeviceId(id)` | Takes the id the server gives a restored device and parks unsent changes |
 
 ## Syncing
 
 | Export | What it does |
 | --- | --- |
-| `new SyncLoop(datum, transport, options?)` | Decides when cycles run: `start()`, `stop()`, `notifyWrite()`, `onForeground()`, `syncNow()`, `resume()`, `subscribe()` |
-| `runCycle(datum, transport, options?)` | One push and pull, safe to repeat |
+| `new SyncLoop(rakaSync, transport, options?)` | Decides when cycles run: `start()`, `stop()`, `notifyWrite()`, `onForeground()`, `syncNow()`, `resume()`, `subscribe()` |
+| `runCycle(rakaSync, transport, options?)` | One push and pull, safe to repeat |
 | `createHttpTransport({ baseUrl, getToken })` | The default transport, over fetch |
 | `new SyncSession({ baseUrl, tokens })` | Signs in and keeps tokens renewed |
 
@@ -48,6 +48,6 @@ Opens the engine on your database and runs its migrations.
 
 | Entry point | For |
 | --- | --- |
-| `@codetograph/datum/expo` | expo-sqlite on iOS and Android |
-| `@codetograph/datum/node` | Node's built-in SQLite, for tests |
-| `@codetograph/datum/tauri` | Tauri plugin-sql on desktop |
+| `@codetograph/rakasync/expo` | expo-sqlite on iOS and Android |
+| `@codetograph/rakasync/node` | Node's built-in SQLite, for tests |
+| `@codetograph/rakasync/tauri` | Tauri plugin-sql on desktop |

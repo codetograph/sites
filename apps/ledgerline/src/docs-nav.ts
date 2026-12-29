@@ -1,4 +1,4 @@
-export const pkg = '@codetograph/ledgerline';
+export const pkg = '@codetograph/tupledger';
 
 export const brand = {
   name: 'TupLedger',

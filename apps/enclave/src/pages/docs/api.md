@@ -2,10 +2,10 @@
 layout: ../../layouts/Docs.astro
 title: Client API
 description: The methods of PiriLock's app-facing client.
-lead: createEnclave returns the one object your app and its screens call.
+lead: createPiriLock returns the one object your app and its screens call.
 ---
 
-## createEnclave(options)
+## createPiriLock(options)
 
 | Option | What it is |
 | --- | --- |

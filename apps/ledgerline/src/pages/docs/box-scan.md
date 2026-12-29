@@ -16,7 +16,7 @@ const recognizer = {
   },
 };
 
-const ledgerline = await createLedgerline({ driver, ids, recognizer });
+const tupLedger = await createTupLedger({ driver, ids, recognizer });
 ```
 
 `expected` lists what TupLedger thinks is in the place, so your server can match against it. The engine waits a minute by default; set `recognizerTimeoutMs` to change that.
@@ -24,10 +24,10 @@ const ledgerline = await createLedgerline({ driver, ids, recognizer });
 ## Scan and confirm
 
 ```ts
-const scan = await ledgerline.scan.start({ placeId: box.id, photo });
+const scan = await tupLedger.scan.start({ placeId: box.id, photo });
 // show scan items to the person
 
-await ledgerline.scan.confirm(scan.id, [
+await tupLedger.scan.confirm(scan.id, [
   { itemId: scan.items[0].id },                 // as proposed
   { itemId: scan.items[1].id, quantity: 3 },    // a different count
   { itemId: scan.items[2].id, name: "Wall plugs" }, // a new thing

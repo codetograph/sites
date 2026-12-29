@@ -1,4 +1,4 @@
-export const pkg = '@codetograph/datum';
+export const pkg = '@codetograph/rakasync';
 
 export const brand = {
   name: 'RakaSync',

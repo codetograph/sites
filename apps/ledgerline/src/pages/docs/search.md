@@ -8,8 +8,8 @@ lead: Search names, field values and places as you type, with AI labels marked u
 ## Searching
 
 ```ts
-await ledgerline.search.query("scr gar");                      // Screws, Garage › Box A
-await ledgerline.search.query("drill", { kinds: ["thing"], limit: 10 });
+await tupLedger.search.query("scr gar");                      // Screws, Garage › Box A
+await tupLedger.search.query("drill", { kinds: ["thing"], limit: 10 });
 ```
 
 Every word must match the start of a word, so "scr gar" finds screws in the garage. Search runs on SQLite's full-text index and updates in the same write as the data.
