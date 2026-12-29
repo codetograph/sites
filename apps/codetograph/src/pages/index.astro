@@ -9,12 +9,7 @@ import Base from '../layouts/Base.astro';
   <header class="site-header">
     <div class="wrap header-row">
       <a href="#top" class="brand">
-        <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true" fill="none" stroke="#5CE1E6" stroke-width="1.6">
-          <path d="M6 20 L14 8 L22 18 Z" stroke-opacity="0.55"></path>
-          <circle cx="6" cy="20" r="3" fill="#070A12"></circle>
-          <circle cx="14" cy="8" r="3" fill="#070A12"></circle>
-          <circle cx="22" cy="18" r="3" fill="#8B7CFF" stroke="#8B7CFF"></circle>
-        </svg>
+        <img src="/logo.png" width="36" height="36" alt="" class="brand-mark" />
         codetograph
       </a>
       <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-menu" data-menu-toggle>
@@ -30,7 +25,7 @@ import Base from '../layouts/Base.astro';
 
   <main>
     <section id="top" class="hero">
-      <canvas class="hero-wave" aria-hidden="true" data-wave></canvas>
+      <canvas class="hero-wave" aria-hidden="true" data-orb></canvas>
       <div class="hero-shade" aria-hidden="true"></div>
       <div class="wrap hero-inner">
         <div class="label">SaaS · Engines · AI</div>
@@ -145,21 +140,22 @@ import Base from '../layouts/Base.astro';
 </Base>
 
 <script>
-  import { startWave } from '../scripts/wave';
-  const canvas = document.querySelector<HTMLCanvasElement>('[data-wave]');
-  if (canvas) startWave(canvas);
+  import { startOrb } from '../scripts/orb';
+  const canvas = document.querySelector<HTMLCanvasElement>('[data-orb]');
+  if (canvas) startOrb(canvas);
 </script>
 
 <style>
   .site-header { position: relative; z-index: 3; }
   .header-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 24px; padding-bottom: 24px; }
-  .brand { display: flex; align-items: center; gap: 10px; font-family: var(--display); font-weight: 700; font-size: 20px; }
+  .brand { display: flex; align-items: center; gap: 8px; font-family: var(--display); font-weight: 700; font-size: 20px; }
+  .brand-mark { display: block; width: 36px; height: 36px; flex: none; }
   .site-nav { display: flex; align-items: center; gap: 28px; font-size: 15px; }
   .menu-btn { display: none; width: 44px; height: 44px; border-radius: 12px; border: 1px solid var(--line); background: transparent; color: var(--text); align-items: center; justify-content: center; cursor: pointer; }
 
   .hero { position: relative; margin-top: -92px; min-height: 760px; overflow: hidden; border-bottom: 1px solid var(--line-soft); }
   .hero-wave { position: absolute; inset: 0; width: 100%; height: 100%; }
-  .hero-shade { position: absolute; inset: 0; background: radial-gradient(60% 50% at 30% 30%, rgba(7, 10, 18, 0.85), rgba(7, 10, 18, 0) 70%); }
+  .hero-shade { position: absolute; inset: 0; background: radial-gradient(60% 50% at 30% 30%, rgba(10, 15, 18, 0.85), rgba(10, 15, 18, 0) 70%); }
   .hero-inner { position: relative; z-index: 1; padding-top: 190px; }
   .hero h1 { margin-top: 20px; max-width: 860px; font-size: 72px; line-height: 1.04; letter-spacing: -0.03em; }
   .hero-sub { margin-top: 28px; max-width: 620px; font-size: 19px; color: var(--body); }
@@ -173,14 +169,14 @@ import Base from '../layouts/Base.astro';
   .layer-tag { font-family: var(--mono); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
   .layer-title { margin-top: 4px; font-family: var(--display); font-size: 22px; font-weight: 600; }
   .layer-text { color: var(--body); font-size: 15px; }
-  .layer-ai { border-color: var(--accent-2); background: rgba(139, 124, 255, 0.08); }
+  .layer-ai { border-color: var(--accent-2); background: rgba(215, 96, 251, 0.08); }
   .layer-ai .layer-tag { color: var(--accent-2); }
-  .layer-engine { border-color: var(--accent); background: rgba(92, 225, 230, 0.07); }
+  .layer-engine { border-color: var(--accent); background: rgba(0, 205, 255, 0.07); }
   .layer-engine .layer-tag { color: var(--accent); }
 
   .engines-title { margin-bottom: 48px; }
-  .tag-cyan { background: rgba(92, 225, 230, 0.12); color: var(--accent); }
-  .tag-violet { background: rgba(139, 124, 255, 0.14); color: var(--accent-2); }
+  .tag-cyan { background: rgba(0, 205, 255, 0.12); color: var(--accent); }
+  .tag-violet { background: rgba(215, 96, 251, 0.14); color: var(--accent-2); }
   .tag-plain { padding-left: 0; color: var(--muted); }
   .stack { font-family: var(--mono); font-size: 13px; color: var(--muted); }
   .card-more { margin-top: auto; color: var(--accent); font-weight: 600; }
@@ -218,7 +214,7 @@ import Base from '../layouts/Base.astro';
     .hero-sub { margin-top: 18px; font-size: 16px; }
     .hero-cta { margin-top: 28px; flex-direction: column; }
     .hero-foot { display: none; }
-    .hero-shade { background: linear-gradient(180deg, rgba(7, 10, 18, 0.7) 0%, rgba(7, 10, 18, 0) 70%); }
+    .hero-shade { background: linear-gradient(180deg, rgba(10, 15, 18, 0.7) 0%, rgba(10, 15, 18, 0) 70%); }
 
     .vision { grid-template-columns: 1fr; gap: 24px; }
     .vision-text { margin-top: 14px; }

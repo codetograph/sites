@@ -32,5 +32,5 @@ Both settings also live in each app's `netlify.toml`.
 
 ## Motion
 
-- codetograph: the hero's particle wave is drawn on a canvas. It shows one still frame under Reduce Motion, pauses when off screen or in a background tab, and draws fewer dots on phones.
+- codetograph: the hero's neural orb (glowing nodes and links with light pulses) is drawn on a canvas. It shows one still frame under Reduce Motion, pauses when off screen or in a background tab, and draws fewer nodes on phones.
 - Ledgerline: the hero's ledger card adds a row every few seconds. It holds still under Reduce Motion and pauses when off screen.

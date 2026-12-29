@@ -1,14 +1,17 @@
 :root {
-  --night: #070a12;
-  --deep: #0a0e19;
-  --surface: #0e1322;
-  --line: #2a3550;
-  --line-soft: #1c2438;
-  --text: #e8ecf5;
-  --body: #a3adc4;
-  --muted: #8a94ad;
-  --accent: #5ce1e6;
-  --accent-2: #8b7cff;
+  /* Theme colors sampled from the codetograph logo */
+  --night: #0a0f12;
+  --deep: #0d1317;
+  --surface: #121a1f;
+  --line: #2a3a41;
+  --line-soft: #1c272c;
+  --text: #e9f1f4;
+  --body: #a7b5bc;
+  --muted: #8b9aa2;
+  --accent: #00cdff;
+  --accent-mid: #998cfd;
+  --accent-2: #d760fb;
+  --brand-gradient: linear-gradient(135deg, #00cdff 0%, #998cfd 50%, #d760fb 100%);
   --display: 'Sora', system-ui, sans-serif;
   --sans: 'Inter', system-ui, sans-serif;
   --mono: 'JetBrains Mono', ui-monospace, monospace;
