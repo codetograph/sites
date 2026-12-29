@@ -71,23 +71,33 @@ import Base from '../layouts/Base.astro';
       <div class="wrap section reveal">
         <div class="label">02 / Engines</div>
         <h2 class="section-title engines-title">The engines behind every product.</h2>
-        <div class="grid-auto">
-          <a href="https://ledgerline.codetograph.com" class="card card-link">
+        <p class="muted engines-intro">Each engine is its own library with its own site and developer docs. Every product reuses them.</p>
+        <div class="grid-auto engines-grid">
+          <div class="card">
             <span class="tag tag-cyan">Engine 01 · In development</span>
             <span class="card-title">Ledgerline</span>
             <span class="card-body">An inventory engine for React Native and Expo on SQLite: nested places, an append-only ledger, typed custom fields, search and AI box scan.</span>
             <span class="stack">TypeScript · Expo · SQLite</span>
-            <span class="card-more">ledgerline.codetograph.com →</span>
-          </a>
+            <span class="card-links"><a href="https://ledgerline.codetograph.com" class="card-more">Site →</a><a href="https://ledgerline.codetograph.com/docs/" class="card-docs">Developer docs →</a></span>
+          </div>
           <div class="card">
-            <span class="tag tag-violet">Engine 02 · Planned</span>
-            <span class="card-title">Sync engine</span>
-            <span class="card-body">Keeps local-first apps in step across devices. Each engine plugs into it rather than carrying its own sync.</span>
+            <span class="tag tag-cyan">Engine 02 · In development</span>
+            <span class="card-title">Datum</span>
+            <span class="card-body">Offline sync for local-first apps. Each app keeps its own SQLite database, and Datum merges changes between devices field by field.</span>
+            <span class="stack">TypeScript · SQLite · Hono · Postgres</span>
+            <span class="card-links"><a href="https://datum.codetograph.com" class="card-more">Site →</a><a href="https://datum.codetograph.com/docs/" class="card-docs">Developer docs →</a></span>
+          </div>
+          <div class="card">
+            <span class="tag tag-violet">Engine 03 · Early preview</span>
+            <span class="card-title">Enclave</span>
+            <span class="card-body">Post-quantum end-to-end encryption for local-first apps. Every sync change is sealed on the device, so the server only stores ciphertext.</span>
+            <span class="stack">TypeScript · React Native · Apache-2.0</span>
+            <span class="card-links"><a href="https://enclave.codetograph.com" class="card-more">Site →</a><a href="https://enclave.codetograph.com/docs/" class="card-docs">Developer docs →</a></span>
           </div>
           <div class="card dashed">
-            <span class="tag tag-plain">Engine 03 · Next</span>
+            <span class="tag tag-plain">Engine 04 · Next</span>
             <span class="card-title faded">More engines</span>
-            <span class="card-body faded">New engines join as products need them.</span>
+            <span class="card-body faded">New engines join here as they're built.</span>
           </div>
         </div>
       </div>
@@ -133,6 +143,8 @@ import Base from '../layouts/Base.astro';
       <span>© 2026 codetograph</span>
       <span class="footer-links">
         <a href="https://ledgerline.codetograph.com">Ledgerline</a>
+        <a href="https://datum.codetograph.com">Datum</a>
+        <a href="https://enclave.codetograph.com">Enclave</a>
         <a href="https://www.maljuburi.com">Founded by Muhammad Al Juburi</a>
       </span>
     </div>
@@ -174,12 +186,17 @@ import Base from '../layouts/Base.astro';
   .layer-engine { border-color: var(--accent); background: rgba(0, 205, 255, 0.07); }
   .layer-engine .layer-tag { color: var(--accent); }
 
-  .engines-title { margin-bottom: 48px; }
+  .engines-title { margin-bottom: 0; }
   .tag-cyan { background: rgba(0, 205, 255, 0.12); color: var(--accent); }
   .tag-violet { background: rgba(215, 96, 251, 0.14); color: var(--accent-2); }
   .tag-plain { padding-left: 0; color: var(--muted); }
   .stack { font-family: var(--mono); font-size: 13px; color: var(--muted); }
   .card-more { margin-top: auto; color: var(--accent); font-weight: 600; }
+  .engines-intro { margin: 12px 0 48px; max-width: 680px; }
+  .card-links { margin-top: auto; display: flex; flex-wrap: wrap; gap: 20px; }
+  .card-links .card-more { margin-top: 0; }
+  .card-docs { color: var(--text); font-weight: 600; }
+  .card-docs:hover { color: var(--accent); }
   .card-link { transition: border-color 0.2s ease, transform 0.2s ease; }
   .card-link:hover { color: var(--text); border-color: var(--accent); transform: translateY(-2px); }
   .faded { color: var(--muted); }
@@ -223,7 +240,8 @@ import Base from '../layouts/Base.astro';
     .layer-title { font-size: 19px; }
     .layer-text { font-size: 14px; }
 
-    .engines-title { margin-bottom: 24px; }
+    .engines-title { margin-bottom: 0; }
+    .engines-intro { margin: 10px 0 24px; font-size: 15px; }
     .products-head { margin: 12px 0 24px; gap: 12px; }
     .product { min-height: 0; }
     .product .card-title { font-size: 20px; }

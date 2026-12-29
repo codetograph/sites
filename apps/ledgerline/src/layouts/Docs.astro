@@ -1,0 +1,78 @@
+---
+import Base from './Base.astro';
+import { brand, nav, banner, pkg } from '../docs-nav';
+
+interface Props {
+  frontmatter: { title: string; description: string; lead?: string; published?: boolean };
+}
+
+const { frontmatter } = Astro.props;
+const here = Astro.url.pathname.replace(/\/$/, '');
+const items = nav.flatMap((group) => group.items);
+const index = items.findIndex((item) => item.href.replace(/\/$/, '') === here);
+const prev = index > 0 ? items[index - 1] : undefined;
+const next = index >= 0 ? items[index + 1] : undefined;
+---
+
+<Base title={`${frontmatter.title} · ${brand.name} docs`} description={frontmatter.description}>
+  {banner && (
+    <div class="docs-banner">
+      <div class="wrap docs-banner-row"><span class="docs-banner-tag">{banner.tag}</span><span>{banner.text}</span></div>
+    </div>
+  )}
+
+  <header class="docs-header">
+    <div class="wrap docs-header-row">
+      <a href="/" class="brand">
+        <Fragment set:html={brand.mark} />
+        <span class="brand-name">{brand.name}</span>
+        <span class="brand-by">by codetograph</span>
+      </a>
+      <nav class="docs-top-nav" aria-label="Main">
+        <a href="/">Product</a>
+        <a href="/docs/" aria-current="page">Developers</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="wrap docs-grid">
+    <nav class="docs-side" aria-label="Developers">
+      {nav.map((group) => (
+        <div class="docs-group">
+          <div class="docs-group-title">{group.title}</div>
+          {group.items.map((item) => (
+            <a href={item.href} aria-current={item.href.replace(/\/$/, '') === here ? 'page' : undefined}>{item.title}</a>
+          ))}
+        </div>
+      ))}
+    </nav>
+
+    <main class="docs-main">
+      <div class="docs-crumb">Developers / {frontmatter.title}</div>
+      <h1>{frontmatter.title}</h1>
+      {frontmatter.lead && <p class="docs-lead">{frontmatter.lead}</p>}
+      {frontmatter.published !== false && (
+        <div class="docs-callout">
+          <div class="docs-callout-title">Not published yet</div>
+          <p><code>{pkg}</code> is in development and not on npm yet. These pages show the API as it stands today, and it may change before the first release.</p>
+        </div>
+      )}
+      <div class="prose">
+        <slot />
+      </div>
+      {(prev || next) && (
+        <div class="docs-pager">
+          {prev ? <a href={prev.href}><span>Previous</span>{prev.title}</a> : <span></span>}
+          {next && <a href={next.href} class="docs-pager-next"><span>Next</span>{next.title}</a>}
+        </div>
+      )}
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <span>{brand.name} {brand.footer} <a href="https://codetograph.com">codetograph</a></span>
+      <span>© 2026 codetograph</span>
+    </div>
+  </footer>
+</Base>

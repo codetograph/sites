@@ -32,6 +32,10 @@ Each site is its own Netlify site linked to this repo:
 
 Both settings also live in each app's `netlify.toml`.
 
+## Developers section
+
+Datum, Enclave and Ledgerline each have a docs area at `/docs`, written in Markdown under `src/pages/docs/` with the shared `src/layouts/Docs.astro` layout. The sidebar comes from each app's `src/docs-nav.ts`; add a page there when you add a file.
+
 ## Motion
 
 - codetograph: the hero's neural orb (glowing nodes and links with light pulses) is drawn on a canvas. It shows one still frame under Reduce Motion, pauses when off screen or in a background tab, and draws fewer nodes on phones.
