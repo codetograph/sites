@@ -9,7 +9,7 @@ const hex = (h: string): RGB => {
   return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
 };
 
-export function startWave(canvas: HTMLCanvasElement, from = '#5CE1E6', to = '#8B7CFF') {
+export function startWave(canvas: HTMLCanvasElement, from = '#00CDFF', to = '#D760FB') {
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
   const a = hex(from);
