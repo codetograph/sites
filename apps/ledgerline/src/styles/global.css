@@ -78,7 +78,7 @@ p { margin: 0; }
 .brand-mark { display: block; flex: none; height: 40px; width: auto; }
 .hero-mark { display: block; height: 96px; width: auto; margin-bottom: 28px; }
 @media (max-width: 720px) {
-  .hero-mark { height: 72px; margin-bottom: 20px; }
+  .hero-mark { display: none; } /* the header already shows it just above */
 }
 
 /* Developers section (/docs) */
