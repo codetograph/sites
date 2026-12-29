@@ -1,7 +1,7 @@
 ---
 layout: ../../layouts/Docs.astro
 title: API
-description: Every part of the Ledgerline engine.
+description: Every part of the TupLedger engine.
 lead: createLedgerline returns one engine with a part for each job.
 ---
 

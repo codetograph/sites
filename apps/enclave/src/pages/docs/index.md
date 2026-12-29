@@ -1,9 +1,11 @@
 ---
 layout: ../../layouts/Docs.astro
 title: Getting started
-description: Encrypt your app's sync data on the device with Enclave.
+description: Encrypt your app's sync data on the device with PiriLock.
 lead: Encrypt your app's sync data on the device, so your server only ever stores ciphertext.
 ---
+
+PiriLock was called Enclave until December 2026. The packages and the names in code still say `enclave`.
 
 ## 1. Install
 

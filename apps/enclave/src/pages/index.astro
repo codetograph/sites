@@ -3,11 +3,11 @@ import Base from '../layouts/Base.astro';
 ---
 
 <Base
-  title="Enclave by codetograph · End-to-end encryption for local-first apps"
-  description="Enclave seals every sync change on the device, so the sync server only ever stores ciphertext. Post-quantum key exchange, open source under Apache-2.0. Early preview."
+  title="PiriLock by codetograph · End-to-end encryption for local-first apps"
+  description="PiriLock seals every sync change on the device, so the sync server only ever stores ciphertext. Post-quantum key exchange, open source under Apache-2.0. Early preview."
 >
   <div class="preview">
-    <div class="wrap preview-row"><span class="preview-tag">Early preview</span><span>Enclave is experimental. Don't trust it with real data until the outside security review, which comes before 1.0.</span></div>
+    <div class="wrap preview-row"><span class="preview-tag">Early preview</span><span>PiriLock is experimental. Don't trust it with real data until the outside security review, which comes before 1.0.</span></div>
   </div>
 
   <header class="site-header">
@@ -18,7 +18,7 @@ import Base from '../layouts/Base.astro';
           <rect x="10" y="12" width="8" height="6" rx="1.5" fill="#D760FB"></rect>
           <path d="M11.5 12v-1.5a2.5 2.5 0 015 0V12" stroke="#D760FB" stroke-width="1.6"></path>
         </svg>
-        <span class="brand-name">Enclave</span>
+        <span class="brand-name">PiriLock</span>
         <span class="brand-by">by codetograph</span>
       </a>
       <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-menu" data-menu-toggle>
@@ -39,7 +39,7 @@ import Base from '../layouts/Base.astro';
         <div>
           <div class="label">Open source · Post-quantum · Early preview</div>
           <h1>End-to-end encryption for local-first apps.</h1>
-          <p class="hero-sub">Enclave seals every sync change on the device, so the sync server only ever stores ciphertext. Its key exchange is post-quantum from day one, and it drops into your sync engine instead of replacing it.</p>
+          <p class="hero-sub">PiriLock seals every sync change on the device, so the sync server only ever stores ciphertext. Its key exchange is post-quantum from day one, and it drops into your sync engine instead of replacing it.</p>
           <div class="hero-cta">
             <a href="#how" class="btn btn-primary">See how it works</a>
             <a href="#sees" class="btn btn-ghost">What the server sees</a>
@@ -72,7 +72,7 @@ import Base from '../layouts/Base.astro';
           <div class="feature feature-violet"><h3>Post-quantum from day one</h3><p>Hybrid keys pair X25519 with ML-KEM-768 and Ed25519 with ML-DSA-65, so an attacker has to break both.</p></div>
           <div class="feature"><h3>Your devices hold the keys</h3><p>Keys live in the phone's secure storage. A new device joins by scanning a QR code on one you already have.</p></div>
           <div class="feature"><h3>Recovery built in</h3><p>A passkey-protected backup is the main path, with a printed recovery code as the fallback.</p></div>
-          <div class="feature"><h3>Drops into your sync</h3><p>Two calls, seal on push and open on pull. First built for <a href="https://datum.codetograph.com">Datum</a>, codetograph's sync engine.</p></div>
+          <div class="feature"><h3>Drops into your sync</h3><p>Two calls, seal on push and open on pull. First built for <a href="https://datum.codetograph.com">RakaSync</a>, codetograph's sync engine.</p></div>
           <div class="feature"><h3>Open source</h3><p>The SDK, the protocol spec, test vectors and a self-hostable key directory, under Apache-2.0.</p></div>
         </div>
       </div>
@@ -105,7 +105,7 @@ import Base from '../layouts/Base.astro';
             </tbody>
           </table>
         </div>
-        <p class="limits">Enclave protects against a breached or curious server, a leaked database, and data harvested now to decrypt later. It can't protect an unlocked device or data a removed device already synced.</p>
+        <p class="limits">PiriLock protects against a breached or curious server, a leaked database, and data harvested now to decrypt later. It can't protect an unlocked device or data a removed device already synced.</p>
       </div>
     </section>
 
@@ -141,7 +141,7 @@ import Base from '../layouts/Base.astro';
           <div class="plan plan-dashed">
             <div class="plan-tag plan-tag-later">Later</div>
             <h3>Hosted services</h3>
-            <ul><li>Hosted backup and recovery</li><li>Team device management</li><li>A free scanner for old crypto in your code</li><li>Ledgerline syncing encrypted through Datum</li></ul>
+            <ul><li>Hosted backup and recovery</li><li>Team device management</li><li>A free scanner for old crypto in your code</li><li>TupLedger syncing encrypted through RakaSync</li></ul>
           </div>
         </div>
       </div>
@@ -150,7 +150,7 @@ import Base from '../layouts/Base.astro';
 
   <footer class="site-footer">
     <div class="wrap footer-row">
-      <span>Enclave by <a href="https://codetograph.com">codetograph</a></span>
+      <span>PiriLock by <a href="https://codetograph.com">codetograph</a></span>
       <span>© 2026 codetograph</span>
     </div>
   </footer>

@@ -1,7 +1,7 @@
 ---
 layout: ../../layouts/Docs.astro
 title: Core concepts
-description: Things, places, movements and balances in Ledgerline.
+description: Things, places, movements and balances in TupLedger.
 lead: Four building blocks cover any app that tracks things in places, from a garage to a shop.
 ---
 

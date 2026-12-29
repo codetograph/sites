@@ -3,8 +3,8 @@ import Base from '../layouts/Base.astro';
 ---
 
 <Base
-  title="Datum · Offline sync for local-first apps"
-  description="Datum is a TypeScript sync engine with a small server. Each app keeps its own SQLite database; Datum carries changes between devices and merges them field by field."
+  title="RakaSync · Offline sync for local-first apps"
+  description="RakaSync is a TypeScript sync engine with a small server. Each app keeps its own SQLite database; RakaSync carries changes between devices and merges them field by field."
 >
   <header class="site-header">
     <div class="wrap header-row">
@@ -14,7 +14,7 @@ import Base from '../layouts/Base.astro';
           <circle cx="21" cy="14" r="4" fill="#998CFD"></circle>
           <path d="M11 11c2-3 4-3 6 0M17 17c-2 3-4 3-6 0" stroke="#E9F1F4" stroke-width="1.6" stroke-linecap="round"></path>
         </svg>
-        <span class="brand-name">Datum</span>
+        <span class="brand-name">RakaSync</span>
         <span class="brand-by">by codetograph</span>
       </a>
       <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-menu" data-menu-toggle>
@@ -35,7 +35,7 @@ import Base from '../layouts/Base.astro';
         <div>
           <div class="label">An engine by codetograph · In development</div>
           <h1>Offline sync for local-first apps, with nothing lost.</h1>
-          <p class="hero-sub">Datum is a TypeScript sync engine with a small server. Each app keeps its own SQLite database. Datum carries the changes between devices and merges them field by field, so two people editing offline both keep their work.</p>
+          <p class="hero-sub">RakaSync is a TypeScript sync engine with a small server. Each app keeps its own SQLite database. RakaSync carries the changes between devices and merges them field by field, so two people editing offline both keep their work.</p>
           <div class="hero-cta">
             <a href="#how" class="btn btn-primary">See how it works</a>
             <a href="#merge" class="btn btn-ghost">The merge rules</a>
@@ -68,12 +68,12 @@ import Base from '../layouts/Base.astro';
         <div class="label">01 / What it does</div>
         <h2 class="section-title title-wide">Sync that fits the app you already have.</h2>
         <div class="features">
-          <div class="feature"><h3>Your tables stay yours</h3><p>Apps register collections and keep their own schema. Datum only adds its own bookkeeping tables beside them.</p></div>
+          <div class="feature"><h3>Your tables stay yours</h3><p>Apps register collections and keep their own schema. RakaSync only adds its own bookkeeping tables beside them.</p></div>
           <div class="feature"><h3>Changes, not snapshots</h3><p>Each change says what happened, recorded in the same transaction as the app's own write, so nothing is saved without being queued.</p></div>
           <div class="feature"><h3>Field-by-field merge</h3><p>A newer edit to one field never wipes another device's edit to a different field.</p></div>
           <div class="feature"><h3>One ordered feed</h3><p>Devices pull everything after their cursor, so a movement never arrives before the thing it belongs to.</p></div>
           <div class="feature"><h3>Workspaces, stores and roles</h3><p>A device only receives the stores its user may see, and the server checks every change against the sender's role.</p></div>
-          <div class="feature feature-hi"><h3>Ready for end-to-end encryption</h3><p>A pluggable codec seals each change before it leaves the device. With <a href="https://enclave.codetograph.com">Enclave</a>, the server stores only ciphertext.</p></div>
+          <div class="feature feature-hi"><h3>Ready for end-to-end encryption</h3><p>A pluggable codec seals each change before it leaves the device. With <a href="https://enclave.codetograph.com">PiriLock</a>, the server stores only ciphertext.</p></div>
         </div>
       </div>
     </section>
@@ -83,7 +83,7 @@ import Base from '../layouts/Base.astro';
         <div class="label">02 / How a change travels</div>
         <h2 class="section-title">Write offline. Sync when you can.</h2>
         <ol class="steps">
-          <li class="step"><span class="step-num">01</span><span class="step-title">Write locally</span><span class="step-text">The app saves its row and Datum queues the change in one transaction.</span></li>
+          <li class="step"><span class="step-num">01</span><span class="step-title">Write locally</span><span class="step-text">The app saves its row and RakaSync queues the change in one transaction.</span></li>
           <li class="step"><span class="step-num">02</span><span class="step-title">Push</span><span class="step-text">After a write, every minute, or on Sync now. Retries never apply a change twice.</span></li>
           <li class="step"><span class="step-num">03</span><span class="step-title">Server checks</span><span class="step-text">Sign-in, scope and role, then a place in the feed in commit order.</span></li>
           <li class="step"><span class="step-num">04</span><span class="step-title">Pull</span><span class="step-text">Other devices fetch everything after their cursor.</span></li>
@@ -139,7 +139,7 @@ import Base from '../layouts/Base.astro';
           <div class="plan">
             <div class="plan-tag plan-tag-later">Later</div>
             <h3>Faster and further</h3>
-            <ul><li>Near-live updates between devices</li><li>Photo and file sync</li><li>Stock split per store</li><li><a href="https://ledgerline.codetograph.com">Ledgerline</a> syncing through Datum</li></ul>
+            <ul><li>Near-live updates between devices</li><li>Photo and file sync</li><li>Stock split per store</li><li><a href="https://ledgerline.codetograph.com">TupLedger</a> syncing through RakaSync</li></ul>
           </div>
         </div>
       </div>
@@ -148,7 +148,7 @@ import Base from '../layouts/Base.astro';
 
   <footer class="site-footer">
     <div class="wrap footer-row">
-      <span>Datum is an engine by <a href="https://codetograph.com">codetograph</a></span>
+      <span>RakaSync is an engine by <a href="https://codetograph.com">codetograph</a></span>
       <span>© 2026 codetograph</span>
     </div>
   </footer>

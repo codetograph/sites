@@ -19,7 +19,7 @@ const recognizer = {
 const ledgerline = await createLedgerline({ driver, ids, recognizer });
 ```
 
-`expected` lists what Ledgerline thinks is in the place, so your server can match against it. The engine waits a minute by default; set `recognizerTimeoutMs` to change that.
+`expected` lists what TupLedger thinks is in the place, so your server can match against it. The engine waits a minute by default; set `recognizerTimeoutMs` to change that.
 
 ## Scan and confirm
 
@@ -38,4 +38,4 @@ Only confirmed items reach the ledger, as movements tagged with the scan. Dismis
 
 ## Photos
 
-The photo is saved on the box. Ledgerline stores where the app keeps the file and a hash of its bytes; it never opens the file itself.
+The photo is saved on the box. TupLedger stores where the app keeps the file and a hash of its bytes; it never opens the file itself.

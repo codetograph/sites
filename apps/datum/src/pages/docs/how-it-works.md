@@ -1,8 +1,8 @@
 ---
 layout: ../../layouts/Docs.astro
 title: How it works
-description: How Datum records, orders and merges changes between offline devices.
-lead: Datum moves changes, not rows. Every device ends up with the same data, whatever order the changes arrive in.
+description: How RakaSync records, orders and merges changes between offline devices.
+lead: RakaSync moves changes, not rows. Every device ends up with the same data, whatever order the changes arrive in.
 ---
 
 ## Changes, not snapshots
@@ -32,4 +32,4 @@ The server takes workspace, user and device from the access token, never from th
 
 ## Offline limits
 
-Two devices that are both offline can't check each other. When both sell the last units, Datum keeps both sales, because the ledger must record what really happened, and the negative count is flagged for a person to fix with a stock count.
+Two devices that are both offline can't check each other. When both sell the last units, RakaSync keeps both sales, because the ledger must record what really happened, and the negative count is flagged for a person to fix with a stock count.

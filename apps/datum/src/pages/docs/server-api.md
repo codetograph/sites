@@ -1,7 +1,7 @@
 ---
 layout: ../../layouts/Docs.astro
 title: Server API
-description: The HTTP endpoints of Datum's sync server, protocol version 1.
+description: The HTTP endpoints of RakaSync's sync server, protocol version 1.
 lead: Plain HTTPS with JSON. Workspace, user and device always come from the access token.
 ---
 

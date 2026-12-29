@@ -1,7 +1,7 @@
 ---
 layout: ../../layouts/Docs.astro
 title: Client API
-description: The methods of Enclave's app-facing client.
+description: The methods of PiriLock's app-facing client.
 lead: createEnclave returns the one object your app and its screens call.
 ---
 

@@ -1,7 +1,7 @@
 ---
 layout: ../../layouts/Docs.astro
 title: The sync loop
-description: When Datum pushes and pulls, and how it recovers from failures.
+description: When RakaSync pushes and pulls, and how it recovers from failures.
 lead: SyncLoop decides when a sync cycle runs. Each cycle pushes what's pending, then pulls the feed page by page.
 ---
 

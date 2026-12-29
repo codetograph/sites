@@ -1,7 +1,7 @@
 ---
 layout: ../../layouts/Docs.astro
 title: Running the server
-description: Run Datum's sync server on Hono with Postgres.
+description: Run RakaSync's sync server on Hono with Postgres.
 lead: The server stores and filters changes. It runs on Hono with Postgres, and it never runs app logic beyond small validators.
 ---
 

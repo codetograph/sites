@@ -1,7 +1,7 @@
 ---
 layout: ../../layouts/Docs.astro
 title: Pairing devices
-description: Add a device to an Enclave vault by scanning a QR code.
+description: Add a device to a PiriLock vault by scanning a QR code.
 lead: A new device joins by showing a QR code that a device you already have scans.
 ---
 

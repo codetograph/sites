@@ -1,9 +1,11 @@
 ---
 layout: ../../layouts/Docs.astro
 title: Getting started
-description: Add Datum's offline sync to an app that keeps its data in SQLite.
-lead: Add offline sync to an app that already keeps its data in SQLite. You keep your tables; Datum carries the changes.
+description: Add RakaSync's offline sync to an app that keeps its data in SQLite.
+lead: Add offline sync to an app that already keeps its data in SQLite. You keep your tables; RakaSync carries the changes.
 ---
+
+RakaSync was called Datum until December 2026. The packages and the names in code still say `datum`.
 
 ## 1. Install
 
@@ -31,7 +33,7 @@ const things = {
 
 ## 3. Create the engine
 
-Datum adds its own `_datum_` tables to your app's SQLite file and keeps its schema version in `_datum_meta`, never in `PRAGMA user_version`, which stays yours. Pass your write queue so your app and Datum take turns on one connection.
+RakaSync adds its own `_datum_` tables to your app's SQLite file and keeps its schema version in `_datum_meta`, never in `PRAGMA user_version`, which stays yours. Pass your write queue so your app and RakaSync take turns on one connection.
 
 ```ts
 const datum = await createDatum({

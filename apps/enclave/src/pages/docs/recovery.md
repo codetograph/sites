@@ -1,8 +1,8 @@
 ---
 layout: ../../layouts/Docs.astro
 title: Recovery
-description: Passkey backups and recovery codes in Enclave.
-lead: Losing every device shouldn't mean losing your data. Enclave requires recovery before the first sync.
+description: Passkey backups and recovery codes in PiriLock.
+lead: Losing every device shouldn't mean losing your data. PiriLock requires recovery before the first sync.
 ---
 
 ## Two ways back in
