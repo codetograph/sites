@@ -9,7 +9,7 @@ Four static Astro sites, built with pnpm and hosted on Netlify.
 | `apps/datum` | datum.codetograph.com |
 | `apps/enclave` | enclave.codetograph.com |
 
-PiriLock was called Enclave and RakaSync was called Datum. The folders and Netlify projects keep the old names.
+TupLedger was called Ledgerline, RakaSync was called Datum and PiriLock was called Enclave. The folders and Netlify projects keep the old names.
 
 Each app is its own project with its own lockfile and `netlify.toml`.
 
@@ -36,10 +36,10 @@ Both settings also live in each app's `netlify.toml`.
 
 ## Developers section
 
-RakaSync, PiriLock and Ledgerline each have a docs area at `/docs`, written in Markdown under `src/pages/docs/` with the shared `src/layouts/Docs.astro` layout. The sidebar comes from each app's `src/docs-nav.ts`; add a page there when you add a file.
+RakaSync, PiriLock and TupLedger each have a docs area at `/docs`, written in Markdown under `src/pages/docs/` with the shared `src/layouts/Docs.astro` layout. The sidebar comes from each app's `src/docs-nav.ts`; add a page there when you add a file.
 
 ## Motion
 
 - codetograph: the hero's neural orb (glowing nodes and links with light pulses) is drawn on a canvas. It shows one still frame under Reduce Motion, pauses when off screen or in a background tab, and draws fewer nodes on phones.
-- Ledgerline: the hero's ledger card adds a row every few seconds. It holds still under Reduce Motion and pauses when off screen.
+- TupLedger: the hero's ledger card adds a row every few seconds. It holds still under Reduce Motion and pauses when off screen.
 - RakaSync and PiriLock: no animation beyond the shared fade-up on scroll, which is skipped under Reduce Motion.

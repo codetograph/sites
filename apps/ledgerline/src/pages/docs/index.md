@@ -1,9 +1,11 @@
 ---
 layout: ../../layouts/Docs.astro
 title: Getting started
-description: Add Ledgerline's inventory engine to an Expo app.
+description: Add TupLedger's inventory engine to an Expo app.
 lead: Track things in nested places on an append-only ledger, in an Expo app on iOS and Android.
 ---
+
+TupLedger was called Ledgerline until December 2026. The package and the names in code still say `ledgerline`.
 
 ## 1. Install
 

@@ -1,7 +1,7 @@
 ---
 layout: ../../layouts/Docs.astro
 title: Custom fields
-description: Thing types and typed custom fields in Ledgerline.
+description: Thing types and typed custom fields in TupLedger.
 lead: Each app defines its own types and fields, like a serial number at home or a SKU in a shop.
 ---
 
