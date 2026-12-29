@@ -1,12 +1,12 @@
 ---
 layout: ../../layouts/Docs.astro
 title: Security model
-description: What Enclave protects, from whom, and what it leaves to you.
-lead: What Enclave protects, from whom, and what it leaves to you.
+description: What PiriLock protects, from whom, and what it leaves to you.
+lead: What PiriLock protects, from whom, and what it leaves to you.
 published: false
 ---
 
-> **Not reviewed yet.** Enclave hasn't had an outside security review. Every release stays marked experimental until that review, which comes before 1.0.
+> **Not reviewed yet.** PiriLock hasn't had an outside security review. Every release stays marked experimental until that review, which comes before 1.0.
 
 ## Algorithms
 
@@ -17,11 +17,11 @@ published: false
 | Data | XChaCha20-Poly1305 with 256-bit keys |
 | Key derivation | HKDF-SHA256 |
 
-Each classical algorithm is paired with a post-quantum one, so an attacker has to break both. Enclave builds only on existing primitives from the noble libraries, checked against published test vectors on every change.
+Each classical algorithm is paired with a post-quantum one, so an attacker has to break both. PiriLock builds only on existing primitives from the noble libraries, checked against published test vectors on every change.
 
 ## Who it defends against
 
-| Attacker | Enclave's answer |
+| Attacker | PiriLock's answer |
 | --- | --- |
 | A curious or breached server | Payloads are sealed, every key record and batch is signed, and each envelope is bound to its change |
 | Harvest now, decrypt later | Post-quantum key exchange and signatures alongside the classical ones |

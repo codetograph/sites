@@ -1,8 +1,8 @@
 ---
 layout: ../../layouts/Docs.astro
 title: Protocol spec
-description: A guide to Enclave's protocol specification.
-lead: The protocol spec defines every key, envelope and record, so anyone can check Enclave's work or build a compatible client.
+description: A guide to PiriLock's protocol specification.
+lead: The protocol spec defines every key, envelope and record, so anyone can check PiriLock's work or build a compatible client.
 published: false
 ---
 

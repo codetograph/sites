@@ -1,8 +1,8 @@
 ---
 layout: ../../layouts/Docs.astro
 title: Test vectors
-description: The test vectors every Enclave release must pass.
-lead: Every primitive and every Enclave format has checked-in test vectors that run on every change.
+description: The test vectors every PiriLock release must pass.
+lead: Every primitive and every PiriLock format has checked-in test vectors that run on every change.
 published: false
 ---
 
@@ -20,7 +20,7 @@ Vectors are generated from fixed seeds and never contain real keys. Any implemen
 | `hkdf-sha256.json` | RFC 5869 |
 | `x-wing.json` | draft-connolly-cfrg-xwing-kem |
 
-## Enclave formats
+## PiriLock formats
 
 | File | Checks |
 | --- | --- |

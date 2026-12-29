@@ -1,8 +1,8 @@
 ---
 layout: ../../layouts/Docs.astro
 title: Collections and merge kinds
-description: How to describe each kind of synced data to Datum.
-lead: A collection tells Datum what a kind of data is and how its changes merge. No app writes its own merge code.
+description: How to describe each kind of synced data to RakaSync.
+lead: A collection tells RakaSync what a kind of data is and how its changes merge. No app writes its own merge code.
 ---
 
 ## A collection
@@ -17,7 +17,7 @@ lead: A collection tells Datum what a kind of data is and how its changes merge.
 | `apply(change, tx)` | Writes a synced change into your own tables |
 | `validate(change)` | Optional. Return a string to refuse a change |
 
-The `tx` your `apply` gets can't touch Datum's own tables, so collection code can't move a cursor or change the device id.
+The `tx` your `apply` gets can't touch RakaSync's own tables, so collection code can't move a cursor or change the device id.
 
 ## Merge rules by kind of data
 

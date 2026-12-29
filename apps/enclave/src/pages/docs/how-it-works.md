@@ -1,7 +1,7 @@
 ---
 layout: ../../layouts/Docs.astro
 title: How it works
-description: Enclave's keys, sealed envelopes and how devices share access.
+description: PiriLock's keys, sealed envelopes and how devices share access.
 lead: Every change is sealed on the device with the current key of its vault, then handed to your sync engine as an envelope the server can route but not read.
 ---
 
@@ -25,7 +25,7 @@ The identity key signs a certificate for each device. A new vault epoch starts w
 | Nonce and ciphertext | Ciphertext only |
 | Batch signature | Yes, one hybrid signature per pushed batch |
 
-Each envelope is bound to its change, so ciphertext moved onto another change fails to open. A post-quantum signature is about 3.3 KB, so Enclave signs each pushed batch once instead of every change.
+Each envelope is bound to its change, so ciphertext moved onto another change fails to open. A post-quantum signature is about 3.3 KB, so PiriLock signs each pushed batch once instead of every change.
 
 ## Unique fields
 

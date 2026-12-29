@@ -1,14 +1,14 @@
 ---
 layout: ../../layouts/Docs.astro
 title: Key directory API
-description: The routes of Enclave's self-hostable key directory.
+description: The routes of PiriLock's self-hostable key directory.
 lead: The key directory stores public keys, certificates and sealed copies. It is trusted to store and serve, never to keep secrets.
 published: false
 ---
 
 ## Mount it
 
-`@codetograph/enclave-server` gives Hono routes under `/enclave/v1` to mount on your own server. Your `authenticate` function turns your access token into a vault id; Enclave never parses tokens itself. Storage is Postgres tables named `enclave_*`.
+`@codetograph/enclave-server` gives Hono routes under `/enclave/v1` to mount on your own server. Your `authenticate` function turns your access token into a vault id; PiriLock never parses tokens itself. Storage is Postgres tables named `enclave_*`.
 
 ```ts
 app.route("/", createEnclaveRoutes({ store, authenticate }));
