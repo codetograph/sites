@@ -9,12 +9,7 @@ import Base from '../layouts/Base.astro';
   <header class="site-header">
     <div class="wrap header-row">
       <a href="#top" class="brand">
-        <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true" fill="none" stroke="#5CE1E6" stroke-width="1.6">
-          <path d="M6 20 L14 8 L22 18 Z" stroke-opacity="0.55"></path>
-          <circle cx="6" cy="20" r="3" fill="#070A12"></circle>
-          <circle cx="14" cy="8" r="3" fill="#070A12"></circle>
-          <circle cx="22" cy="18" r="3" fill="#8B7CFF" stroke="#8B7CFF"></circle>
-        </svg>
+        <img src="/logo.png" width="36" height="36" alt="" class="brand-mark" />
         codetograph
       </a>
       <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-menu" data-menu-toggle>
@@ -153,7 +148,8 @@ import Base from '../layouts/Base.astro';
 <style>
   .site-header { position: relative; z-index: 3; }
   .header-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 24px; padding-bottom: 24px; }
-  .brand { display: flex; align-items: center; gap: 10px; font-family: var(--display); font-weight: 700; font-size: 20px; }
+  .brand { display: flex; align-items: center; gap: 8px; font-family: var(--display); font-weight: 700; font-size: 20px; }
+  .brand-mark { display: block; width: 36px; height: 36px; flex: none; }
   .site-nav { display: flex; align-items: center; gap: 28px; font-size: 15px; }
   .menu-btn { display: none; width: 44px; height: 44px; border-radius: 12px; border: 1px solid var(--line); background: transparent; color: var(--text); align-items: center; justify-content: center; cursor: pointer; }
 
