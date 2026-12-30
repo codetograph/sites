@@ -1,6 +1,6 @@
 # codetograph sites
 
-Four static Astro sites, built with pnpm and hosted on Netlify.
+Five static Astro sites, built with pnpm and hosted on Netlify.
 
 | Folder | Site |
 | --- | --- |
@@ -8,15 +8,16 @@ Four static Astro sites, built with pnpm and hosted on Netlify.
 | `apps/ledgerline` | tupledger.codetograph.com |
 | `apps/datum` | rakasync.codetograph.com |
 | `apps/enclave` | pirilock.codetograph.com |
+| `apps/kinukey` | kinukey.codetograph.com |
 
-Three folders still carry an engine's working name, because each folder is a base directory in Netlify and both have to change together. The Netlify projects are `tupledger-codetograph`, `rakasync-codetograph` and `pirilock-codetograph`.
+Three folders still carry an engine's working name, because each folder is a base directory in Netlify and both have to change together. The Netlify projects are `tupledger-codetograph`, `rakasync-codetograph`, `pirilock-codetograph` and `kinukey-codetograph`.
 
 Each app is its own project with its own lockfile and `netlify.toml`.
 
 ## Work on a site
 
 ```sh
-cd apps/codetograph   # or apps/ledgerline, apps/datum, apps/enclave
+cd apps/codetograph   # or apps/ledgerline, apps/datum, apps/enclave, apps/kinukey
 pnpm install
 pnpm dev              # local preview
 pnpm build            # writes dist/
@@ -28,15 +29,28 @@ Node 22.23.4 or newer is needed locally (Astro 7). Netlify builds with Node 24.
 
 Each site is its own Netlify site linked to this repo:
 
-- Base directory: `apps/codetograph`, `apps/ledgerline`, `apps/datum` or `apps/enclave`
+- Base directory: `apps/codetograph`, `apps/ledgerline`, `apps/datum`, `apps/enclave` or `apps/kinukey`
 - Build command: `pnpm build`
 - Publish directory: `dist` (relative to the base directory)
 
 Both settings also live in each app's `netlify.toml`.
 
+All of them build from `main`, each only when something in its own folder changed. A push to `main` goes live, so gather small fixes into one push.
+
+## Paths the KinuKey site leaves free
+
+People's identity histories will share kinukey.codetograph.com with the site, so the site stays off these paths:
+
+| Path | Who answers |
+| --- | --- |
+| `/dids/*`, `/v1/*` | The identity histories. Until they are online, two forced rules in `apps/kinukey/netlify.toml` answer 404 |
+| `/.well-known/*` | The site, but only on purpose. Phones and other wallets look for files here |
+
+No page, folder, redirect, catch-all or service worker may cover them. A docs version goes under `/docs/v1`, never `/v1`.
+
 ## Developers section
 
-RakaSync, PiriLock and TupLedger each have a docs area at `/docs`, written in Markdown under `src/pages/docs/` with the shared `src/layouts/Docs.astro` layout. The sidebar comes from each app's `src/docs-nav.ts`; add a page there when you add a file.
+RakaSync, PiriLock, TupLedger and KinuKey each have a docs area at `/docs`, written in Markdown under `src/pages/docs/` with the shared `src/layouts/Docs.astro` layout. The sidebar comes from each app's `src/docs-nav.ts`; add a page there when you add a file.
 
 ## Logos
 
@@ -50,4 +64,4 @@ RakaSync, PiriLock and TupLedger each have a docs area at `/docs`, written in Ma
 
 - codetograph: the hero's neural orb (glowing nodes and links with light pulses) is drawn on a canvas. It shows one still frame under Reduce Motion, pauses when off screen or in a background tab, and draws fewer nodes on phones.
 - TupLedger: the hero's ledger card adds a row every few seconds. It holds still under Reduce Motion and pauses when off screen.
-- RakaSync and PiriLock: no animation beyond the shared fade-up on scroll, which is skipped under Reduce Motion.
+- RakaSync, PiriLock and KinuKey: no animation beyond the shared fade-up on scroll, which is skipped under Reduce Motion.

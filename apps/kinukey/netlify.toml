@@ -1,0 +1,25 @@
+[build]
+  command = "pnpm build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "24"
+
+[[headers]]
+  for = "/_astro/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# This address also holds people's identity histories, at /dids/* and /v1/*. Until they are online, both answer 404.
+# Keep these two rules first, and keep `force`, so that no file of the site can win over them. See the README.
+[[redirects]]
+  from = "/dids/*"
+  to = "/not-found.txt"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/v1/*"
+  to = "/not-found.txt"
+  status = 404
+  force = true

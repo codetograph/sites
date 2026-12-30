@@ -1,0 +1,299 @@
+---
+import Base from '../layouts/Base.astro';
+
+const features = [
+  { status: 'works', title: 'Sign in without a password', text: 'A site sends a one-time request. KinuKey shows who is asking, and your phone signs the answer once it knows it’s you.' },
+  { status: 'works', title: 'Locked to you', text: 'Your wallet is encrypted, and only your face, finger or passcode opens it. After a minute away, it locks again.' },
+  { status: 'works', title: 'A history anyone can check', text: 'Each change to your identity is signed and added to a history that holds keys, never names. Putting it online comes next.' },
+  { status: 'planned', title: 'A recovery kit you keep', text: 'An encrypted file off the phone and a short code on paper. Together they bring the same identity back on a new phone.' },
+  { status: 'planned', title: 'Cards that share one detail', text: 'Hold signed digital cards, and show a site that you’re over 18 without your name or your birthday.' },
+  { status: 'unpublished', title: 'Parts for other apps', text: 'The wallet is built from separate TypeScript packages, so other apps can sign people in with KinuKey too.' },
+];
+const statusText: Record<string, string> = { works: 'Works in tests', planned: 'Planned', unpublished: 'Not published yet' };
+
+const steps = [
+  { tag: '1 · Site', title: 'Asks', text: 'It sends a one-time request that works for two minutes, for that site only.' },
+  { tag: '2 · You', title: 'See who’s asking', text: 'KinuKey shows the site’s name and what would leave your phone. Sites it doesn’t know are refused.' },
+  { tag: '3 · Phone', title: 'Signs', text: 'Your face, finger or passcode unlocks the signing key. KinuKey has no way to copy that key out.', hi: true },
+  { tag: '4 · Site', title: 'Checks', text: 'It looks up your public history, so a key you have replaced no longer works.' },
+];
+
+const sees = [
+  { what: 'You sign in', status: 'Works in tests', gets: 'Your identity address, the same each time', stays: 'Your name, your cards and your keys' },
+  { what: 'You show you’re over 18', status: 'Planned', gets: '“Over 18: yes”, who issued the card, when it ends, and a signature that’s the same each time', stays: 'Your name, your birthday and the rest of the card' },
+  { what: 'A site looks you up', status: 'Planned', gets: 'Your public keys and when they changed', stays: 'Names, cards and where you’ve signed in' },
+];
+---
+
+<Base
+  title="KinuKey by codetograph · A self-custodial identity wallet"
+  description="KinuKey is an identity wallet for iPhone and Android. You sign in with a key only you hold, and each site gets only what you agree to share. In development."
+>
+  <div class="preview">
+    <div class="wrap preview-row"><span class="preview-tag">In development</span><span>You can’t install KinuKey yet, and nobody outside has reviewed it. Every person, card and site shown here is made up.</span></div>
+  </div>
+
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a href="#top" class="brand">
+        <img src="/logo.svg" width="36" height="40" alt="KinuKey logo" class="brand-mark" />
+        <span class="brand-name">KinuKey</span>
+        <span class="brand-by">by codetograph</span>
+      </a>
+      <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-menu" data-menu-toggle>
+        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 6h14M3 10h14M3 14h14"></path></svg>
+      </button>
+      <nav id="site-menu" class="site-nav" aria-label="Main">
+        <a href="#how">How it works</a>
+        <a href="#sees">What a site sees</a>
+        <a href="#status">Where it stands</a>
+        <a href="/docs/">Developers</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="top" class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <img src="/logo.svg" width="86" height="96" alt="" class="hero-mark" />
+          <div class="label">Identity wallet · Self-custodial</div>
+          <h1>Your identity, in your hands.</h1>
+          <p class="hero-sub">KinuKey is a wallet for iPhone and Android that keeps your identity on your phone. You sign in with a key only you hold, and each site gets only what you agree to share. No password, no blockchain.</p>
+          <div class="hero-cta">
+            <a href="#how" class="btn btn-primary">See how it works</a>
+            <a href="#sees" class="btn btn-ghost">What a site sees</a>
+          </div>
+          <div class="stack">TypeScript · Expo · did:webvh · SD-JWT VC</div>
+        </div>
+
+        <figure class="show">
+          <div class="show-row" role="img" aria-label="KinuKey asks before signing in to Demo Shop. Only the identity address leaves the phone. The name and cards stay.">
+            <div class="phone" aria-hidden="true">
+              <div class="phone-top">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+                <span>Sign in</span>
+                <i></i>
+              </div>
+              <div class="phone-site">
+                <span class="phone-mark">S</span>
+                <div>
+                  <b>Demo Shop</b>
+                  <span class="phone-known"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#7fe0b0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Known site · shop.example</span>
+                </div>
+              </div>
+              <div class="phone-ask">Sign in to Demo Shop?</div>
+              <div class="phone-list">
+                <div class="on"><b>Your identity address</b><span>The same each time, so they know it’s you</span></div>
+                <div><b>Your name</b><span>Stays here</span></div>
+                <div><b>Your cards</b><span>Stay here</span></div>
+              </div>
+              <div class="phone-note">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7.5V12l3 2"></path></svg>
+                <span>This request works for 2 minutes, and only for shop.example.</span>
+              </div>
+              <div class="phone-foot">
+                <span class="phone-yes"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2M9 9v1M15 9v1M12 9v4h-1M9 15.5c1.8 1.3 4.2 1.3 6 0"></path></svg>Sign in</span>
+                <span class="phone-no">Not now</span>
+              </div>
+            </div>
+            <span class="wire" aria-hidden="true"></span>
+            <div class="gets" aria-hidden="true">
+              <b>What Demo Shop gets</b>
+              <div><span>Identity address</span><code>did:webvh:Qm…7Yt4</code></div>
+              <div><span>One-time answer</span><code>signed by this phone</code></div>
+              <div><span>Anything else</span><code>nothing</code></div>
+            </div>
+          </div>
+          <figcaption>The sign-in screen as it’s built today, on a test iPhone.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap reveal">
+        <div class="label">01 / What it does</div>
+        <h2 class="section-title title-wide">An identity you hold, not one each site holds for you.</h2>
+        <div class="features">
+          {features.map((f) => (
+            <div class:list={['feature', { 'feature-planned': f.status === 'planned' }]}>
+              <span class:list={['status', `status-${f.status}`]}>{statusText[f.status]}</span>
+              <h3>{f.title}</h3>
+              <p>{f.text}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section id="how" class="band">
+      <div class="wrap section reveal">
+        <div class="label">02 / How it works</div>
+        <h2 class="section-title">One request, and you’re in.</h2>
+        <p class="muted intro">This works today on a test iPhone and a simulated Android phone, with a made-up shop.</p>
+        <ol class="steps flow">
+          {steps.map((s) => (
+            <li class:list={['step', { 'step-on': s.hi }]}><span class="step-tag">{s.tag}</span><span class="step-title">{s.title}</span><span class="step-text">{s.text}</span></li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <section id="sees" class="section">
+      <div class="wrap reveal">
+        <div class="label">03 / What a site sees</div>
+        <h2 class="section-title title-wide">Plain about what leaves your phone.</h2>
+        <div class="table-box">
+          <table class="table sees" role="table">
+            <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" style="width: 24%">What happens</th><th role="columnheader" scope="col" style="width: 42%">The site gets</th><th role="columnheader" scope="col" style="width: 34%">Stays with you</th></tr></thead>
+            <tbody role="rowgroup">
+              {sees.map((r) => (
+                <tr role="row">
+                  <th role="rowheader" scope="row">{r.what}<span class="sees-status">{r.status}</span></th>
+                  <td role="cell" class="dim" data-label="The site gets">{r.gets}</td>
+                  <td role="cell" class="dim" data-label="Stays with you">{r.stays}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p class="limits">KinuKey can’t hide you from a site you’ve used before, and two sites that compare notes can match your address. It can’t protect a phone that’s unlocked in someone else’s hands.</p>
+      </div>
+    </section>
+
+    <section class="top-line">
+      <div class="wrap section trust reveal">
+        <div>
+          <div class="label">04 / Built carefully</div>
+          <h2 class="section-title">No shortcuts with your keys.</h2>
+        </div>
+        <div class="trust-list">
+          <div><h3>Standard building blocks only</h3><p>Published identity and card standards, through open source libraries, with your phone’s own key store holding the keys.</p></div>
+          <div><h3>Checked against others’ work</h3><p>It accepts identity histories signed by six different implementations and refuses the broken ones in the same public test suite.</p></div>
+          <div><h3>It stops instead of settling for less</h3><p>If a phone can’t keep the signing key in its secure hardware, KinuKey won’t make a weaker one.</p></div>
+          <div><h3>Made-up data until an outside review</h3><p>KinuKey hasn’t had one, and we know of none for the identity libraries it uses. A real iPhone has passed our own checks, and a real Android phone is next.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="status" class="top-line">
+      <div class="wrap section reveal">
+        <div class="label">05 / Where it stands</div>
+        <div class="roadmap">
+          <div class="plan plan-now">
+            <div class="plan-tag">Now · Built, being checked</div>
+            <h3>Keys, lock and sign-in</h3>
+            <ul><li>Keys made and kept on the phone</li><li>Encrypted wallet that locks itself</li><li>Sign-in with a screen that asks first</li><li>Passed on a real iPhone, Android is next</li></ul>
+          </div>
+          <div class="plan">
+            <div class="plan-tag plan-tag-later">Next</div>
+            <h3>Identity and recovery</h3>
+            <ul><li>Create your identity and put its history online</li><li>Recovery kit: a file and a paper code</li><li>Move the same identity to a new phone</li></ul>
+          </div>
+          <div class="plan plan-dashed">
+            <div class="plan-tag plan-tag-later">Later</div>
+            <h3>Cards and a private alpha</h3>
+            <ul><li>Get a card from a made-up issuer</li><li>Share one detail and keep the rest</li><li>Outside review before any real ID</li></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <span>KinuKey by <a href="https://codetograph.com">codetograph</a></span>
+      <span>© 2026 codetograph</span>
+    </div>
+  </footer>
+</Base>
+
+<style>
+  .preview { background: rgba(215, 96, 251, 0.1); border-bottom: 1px solid rgba(215, 96, 251, 0.35); }
+  .preview-row { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; padding-top: 12px; padding-bottom: 12px; font-size: 14px; }
+  .preview-tag { font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #e7a6fd; }
+
+  .hero h1, .section-title { text-wrap: balance; }
+  .hero-grid { padding-top: 80px; padding-bottom: 96px; }
+
+  .status { display: block; margin-bottom: 10px; font-family: var(--mono); font-size: 12px; }
+  .status-works { color: #7fe0b0; }
+  .status-planned { color: var(--muted); }
+  .status-unpublished { color: #ffc46b; }
+  .feature-planned { background: transparent; border-style: dashed; }
+
+  .flow { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  .step-on { border-color: var(--accent); background: rgba(240, 111, 210, 0.07); }
+  .plan-now { background: rgba(240, 111, 210, 0.06); }
+  .limits { margin-top: 20px; max-width: 760px; color: var(--muted); font-size: 15px; }
+  .sees-status { display: block; font-weight: 400; font-size: 13px; color: var(--muted); }
+
+  /* The sign-in screen, and what leaves it */
+  .show { margin: 0; }
+  .show figcaption { margin-top: 18px; font-size: 14px; line-height: 1.5; color: var(--muted); text-align: right; }
+  .show-row { display: flex; align-items: flex-start; justify-content: flex-end; padding: 9px 0; }
+  .phone { flex: none; width: 304px; padding: 28px 20px 18px; border-radius: 38px; border: 1px solid var(--line); background: var(--night); box-shadow: 0 0 0 8px var(--surface), 0 0 0 9px var(--line); display: flex; flex-direction: column; gap: 16px; }
+  .phone b { font-weight: 600; }
+  .phone-top { display: flex; align-items: center; justify-content: space-between; font-size: 13px; line-height: 20px; font-weight: 600; color: var(--body); }
+  .phone-top svg { color: var(--text); }
+  .phone-top i { width: 20px; }
+  .phone-site { display: flex; align-items: center; gap: 12px; }
+  .phone-site b { display: block; font-size: 15px; line-height: 21px; }
+  .phone-mark { flex: none; width: 40px; height: 40px; border-radius: 12px; background: var(--line-soft); display: flex; align-items: center; justify-content: center; font-family: var(--display); font-size: 17px; font-weight: 700; }
+  .phone-known { display: flex; align-items: center; gap: 5px; font-size: 12.5px; line-height: 18px; color: var(--body); }
+  .phone-ask { font-family: var(--display); font-size: 22px; line-height: 27px; font-weight: 700; letter-spacing: -0.02em; }
+  .phone-list { padding: 3px 14px; border-radius: 16px; background: var(--surface); }
+  .phone-list div { position: relative; padding: 9px 0 9px 26px; }
+  .phone-list div::before { content: ''; position: absolute; left: 6px; top: 0; bottom: 0; width: 2px; background: var(--line); }
+  .phone-list div:first-child::before { top: 20px; }
+  .phone-list div:last-child::before { bottom: auto; height: 20px; }
+  .phone-list div::after { content: ''; position: absolute; left: 0; top: 13px; width: 13px; height: 13px; border-radius: 50%; border: 2px solid var(--muted); background: var(--surface); }
+  .phone-list .on::after { border-color: var(--accent); background: var(--accent); }
+  .phone-list b { display: block; font-size: 14px; line-height: 20px; font-weight: 500; color: var(--body); }
+  .phone-list .on b { font-weight: 600; color: var(--text); }
+  .phone-list span { display: block; font-size: 12.5px; line-height: 17px; color: var(--muted); }
+  .phone-note { display: flex; gap: 10px; padding: 11px 13px; border-radius: 14px; background: var(--surface); font-size: 12.5px; line-height: 18px; color: var(--body); }
+  .phone-note svg { flex: none; }
+  .phone-foot { display: flex; flex-direction: column; gap: 4px; margin-top: 22px; font-size: 15px; font-weight: 600; }
+  .phone-foot span { display: flex; align-items: center; justify-content: center; gap: 8px; border-radius: 999px; }
+  .phone-yes { min-height: 46px; background: var(--accent-2); color: var(--night); }
+  .phone-no { min-height: 40px; color: var(--body); }
+
+  .wire { flex: none; position: relative; width: 49px; height: 2px; margin: 186px 0 0 -21px; background: var(--accent); }
+  .gets { flex: 0 1 200px; min-width: 0; margin-top: 160px; padding: 16px 18px; border-radius: 18px; border: 1px solid var(--accent); background: rgba(240, 111, 210, 0.08); display: flex; flex-direction: column; gap: 10px; }
+  .gets b { font-size: 14px; line-height: 20px; font-weight: 600; color: var(--accent); }
+  .gets span { display: block; font-size: 12.5px; line-height: 18px; color: var(--muted); }
+  .gets code { display: block; font-family: var(--mono); font-size: 13px; line-height: 19px; overflow-wrap: anywhere; }
+
+  /* The screen and its card need 532px side by side */
+  @media (min-width: 721px) {
+    .hero-grid { grid-template-columns: repeat(auto-fit, minmax(min(536px, 100%), 1fr)); }
+  }
+  @media (min-width: 721px) and (max-width: 1207px) {
+    .show-row { justify-content: flex-start; padding-left: 9px; }
+    .show figcaption { text-align: left; }
+  }
+
+  @media (max-width: 720px) {
+    .preview-row { font-size: 13px; }
+    .hero-grid { gap: 40px; padding-top: 40px; padding-bottom: 56px; }
+    .show-row { flex-direction: column; align-items: center; padding: 9px 0 0; }
+    .wire { width: 2px; height: 34px; margin: 9px 0 0; }
+    .gets { flex: none; width: 304px; margin: 0; }
+    .show figcaption { margin-top: 16px; font-size: 13px; text-align: center; }
+
+    .intro { font-size: 15px; }
+    .flow { grid-template-columns: 1fr; }
+    .limits { font-size: 14px; }
+
+    /* Each row becomes a card, so nothing scrolls sideways */
+    .sees { display: block; min-width: 0; border: 0; border-radius: 0; background: none; overflow: visible; }
+    .sees thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .sees tbody { display: flex; flex-direction: column; gap: 10px; }
+    .sees tr { display: flex; flex-direction: column; gap: 10px; padding: 18px; border-radius: 16px; border: 1px solid var(--line); background: var(--surface); }
+    .sees tbody th, .sees tbody td { display: block; padding: 0; border: 0; }
+    .sees tbody th { font-size: 16px; }
+    .sees td::before { content: attr(data-label); display: block; font-size: 13px; color: var(--muted); }
+    .sees td:nth-child(2)::before { color: var(--accent); }
+  }
+</style>
