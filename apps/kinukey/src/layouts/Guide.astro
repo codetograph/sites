@@ -53,7 +53,7 @@ const next = guide[index + 1];
 
     <slot name="more" />
 
-    <p class="tested"><span>Works in tests</span>{tested}</p>
+    <p class="tested"><span>Works in tests</span>{' '}{tested}</p>
 
     <nav class="turn" aria-label="Previous and next">
       <a href={previous.href} class="turn-back"><Fragment set:html={icon('back')} />{previous.title}</a>

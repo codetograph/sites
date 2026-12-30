@@ -7,7 +7,7 @@ lead: When the phone asks, what's encrypted, and what turning the passcode off d
 
 ## The phone enforces the lock
 
-Opening the wallet means reading a 32-byte secret that the operating system hands out only after it has recognised the person. That secret is the database key. No screen, link or bug in the app can show saved data without it.
+Opening the wallet means reading a 32-byte secret that the operating system hands out only after it has recognized the person. That secret is the database key. No screen, link or bug in the app can show saved data without it.
 
 | | iPhone | Android |
 | --- | --- | --- |

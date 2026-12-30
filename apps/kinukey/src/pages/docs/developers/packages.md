@@ -118,7 +118,7 @@ Every failure is a `WalletError` with a `code`. Messages never hold keys or what
 | `recovery_kit_unreadable`, `recovery_kit_too_new` | The file is damaged, or from a newer version |
 | `recovery_kit_replaced` | A newer kit took its place |
 | `protection_unavailable` | The phone can't protect a key as well as asked |
-| `presence_refused` | The person said no, or the phone didn't recognise them |
+| `presence_refused` | The person said no, or the phone didn't recognize them |
 | `no_device_lock` | The phone has no passcode |
 | `storage_not_encrypted`, `storage_unreadable`, `storage_too_new` | The local database can't be used |
 

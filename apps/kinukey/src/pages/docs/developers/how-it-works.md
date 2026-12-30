@@ -84,6 +84,7 @@ A request says what it wants to be called. The screen never shows that as fact, 
 Once the person agrees, `answerChallenge` signs. The phone asks for the person again at this point, because the holder key can't sign without them.
 
 ```ts
+import { validateHistory } from "@codetograph/kinukey-did-webvh";
 import { answerChallenge } from "@codetograph/kinukey-wallet-core";
 
 const answer = await answerChallenge({

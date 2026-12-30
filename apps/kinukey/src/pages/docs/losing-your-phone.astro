@@ -23,7 +23,7 @@ const steps = [
   <figure class="panel" aria-label="Getting your identity back, in three pictures">
     <ol class="scenes scenes-3">
       {steps.map((step, i) => (
-        <li class="scene"><Fragment set:html={step.drawing} /><h2><i>{i + 1}</i>{step.title}</h2><p>{step.text}</p></li>
+        <li class="scene"><Fragment set:html={step.drawing} /><h2><i>{i + 1}</i>{' '}{step.title}</h2><p>{step.text}</p></li>
       ))}
     </ol>
   </figure>

@@ -1,5 +1,5 @@
 /* The guide (/docs): one drawing and a few words on each page. The drawings are in src/drawings.ts. */
-.guide { padding-bottom: 80px; }
+.wrap.guide { padding-bottom: 80px; }
 .guide > h1 { margin-top: 28px; font-size: 52px; line-height: 1.1; text-wrap: balance; }
 .guide-front > h1 { margin-top: 52px; }
 .guide-lead { margin-top: 16px; max-width: 720px; font-size: 21px; line-height: 1.55; color: var(--body); }
@@ -34,7 +34,7 @@
 
 .scene { display: flex; flex-direction: column; align-items: center; text-align: center; }
 .scene h2 { margin-top: 12px; font-size: 19px; font-weight: 600; line-height: 1.35; letter-spacing: -0.01em; }
-.scene h2 i { margin-right: 10px; font-size: 20px; }
+.scene h2 i { margin-right: 4px; font-size: 20px; }
 .scene p { margin-top: 4px; max-width: 290px; font-size: 15px; line-height: 1.55; color: var(--body); }
 .scene svg { height: auto; }
 .scene-tag { margin-top: 14px; font-family: var(--mono); font-size: 13px; color: var(--accent); }
@@ -78,7 +78,7 @@
 .points p { margin-top: 6px; font-size: 16px; color: var(--body); }
 
 .tested { margin-top: 44px; padding-top: 20px; border-top: 1px solid var(--line-soft); font-size: 15px; color: var(--body); }
-.tested span { margin-right: 14px; font-family: var(--mono); font-size: 13px; color: #7fe0b0; }
+.tested span { margin-right: 8px; font-family: var(--mono); font-size: 13px; color: #7fe0b0; }
 
 .turn { margin-top: 44px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
 .turn-back { display: flex; align-items: center; gap: 10px; min-height: 48px; font-size: 16px; color: var(--body); }
@@ -131,7 +131,8 @@
   .through .joint { margin-top: 0; }
   .through .joint svg { display: none; }
   .through .joint svg + svg { display: block; }
-  .through:not(.through-card) .joint { justify-content: flex-start; }
+  .through:not(.through-card) .joint { justify-content: flex-start; overflow: hidden; border-radius: 5px; }
+  .through:not(.through-card) .joint svg { max-width: none; }
   .office { width: auto; padding-top: 0; margin-bottom: 8px; }
 }
 
@@ -151,7 +152,7 @@
 }
 
 @media (max-width: 720px) {
-  .guide { padding-bottom: 48px; }
+  .wrap.guide { padding-bottom: 48px; }
   .guide > h1 { margin-top: 20px; font-size: 34px; }
   .guide-lead { margin-top: 12px; font-size: 18px; }
   .guide-more { margin-top: 24px; }

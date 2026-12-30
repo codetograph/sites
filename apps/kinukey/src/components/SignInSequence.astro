@@ -19,7 +19,7 @@ const TOP = 66;
 const STEP = 80;
 const height = TOP + STEP * steps.length + 10;
 const who = ({ from, to }: (typeof steps)[number]) =>
-  from === to ? lanes[from].name : `${lanes[from].name} to ${lanes[to].name.replace(/^[YP]/, (first) => first.toLowerCase())}`;
+  from === to ? lanes[from].name : `${lanes[from].name} to ${to === 'page' ? 'the public page' : lanes[to].name.replace('Your', 'your')}`;
 
 const drawn = steps.map((step, i) => {
   const alone = step.from === step.to;

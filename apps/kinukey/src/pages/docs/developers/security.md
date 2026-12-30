@@ -52,8 +52,6 @@ The history is public by design, so it holds keys and never anything personal.
 
 No real Android phone has been through these checks yet. Making an identity and locking passed on one real iPhone. Cards, sharing and recovery have only passed on simulated phones. All of it has to pass on real phones before the first release.
 
-Two reviews by the same kind of AI that wrote the code found 21 problems. All are fixed but one: the page that looks like the shop, in the table above. Those reviews don't count as outside reviews.
-
 ## What it can't do
 
 - Protect a phone that is unlocked in someone else's hands

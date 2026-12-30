@@ -309,7 +309,7 @@ export const wall = (width: number, height: number, open: number, others: readon
   );
 };
 /** The same, lying down, for a narrow screen. */
-export const wallDown = () => svg(318, 92, wallPart(0, 41, 36, 10) + wallPart(84, 41, 234, 10) + arrow(60, 0, 60, 89));
+export const wallDown = () => svg(420, 92, wallPart(0, 41, 36, 10) + wallPart(84, 41, 336, 10) + arrow(60, 0, 60, 89));
 
 /* ---------- losing your phone ---------- */
 
