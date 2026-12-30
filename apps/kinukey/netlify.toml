@@ -23,3 +23,39 @@
   to = "/not-found.txt"
   status = 404
   force = true
+
+# The developer pages moved under /docs/developers when the guide took over /docs.
+[[redirects]]
+  from = "/docs/sign-in/*"
+  to = "/docs/developers/"
+  status = 301
+
+[[redirects]]
+  from = "/docs/how-it-works/*"
+  to = "/docs/developers/how-it-works/"
+  status = 301
+
+[[redirects]]
+  from = "/docs/unlocking/*"
+  to = "/docs/developers/unlocking/"
+  status = 301
+
+[[redirects]]
+  from = "/docs/histories/*"
+  to = "/docs/developers/histories/"
+  status = 301
+
+[[redirects]]
+  from = "/docs/security/*"
+  to = "/docs/developers/security/"
+  status = 301
+
+[[redirects]]
+  from = "/docs/keys/*"
+  to = "/docs/developers/keys/"
+  status = 301
+
+[[redirects]]
+  from = "/docs/packages/*"
+  to = "/docs/developers/packages/"
+  status = 301

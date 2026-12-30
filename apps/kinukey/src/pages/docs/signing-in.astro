@@ -1,0 +1,31 @@
+---
+import { sayYes, scan, typeTheNumber, whoIsAsking } from '../../drawings';
+import Guide from '../../layouts/Guide.astro';
+
+const steps = [
+  { drawing: scan(), title: 'Scan', text: 'Point KinuKey at the code on the site.' },
+  { drawing: whoIsAsking(), title: 'See who’s asking', text: 'KinuKey shows the site, and what it would get.' },
+  { drawing: sayYes(), title: 'Say yes', text: 'With your face, finger or passcode.' },
+  { drawing: typeTheNumber(), title: 'Type the number', text: 'Your phone shows it for one minute. Type it on the site, and you’re in.' },
+];
+---
+
+<Guide
+  title="Signing in takes four steps"
+  description="Signing in with KinuKey: scan the site’s code, see who’s asking, say yes, and type the number your phone shows."
+  lead="You open a site on your computer and sign in with your phone. There’s no password to remember."
+  tested="The number in step 4 is the newest part. It hasn’t been tried on a phone yet."
+  points={[
+    { title: 'Why there’s a number', text: 'Someone could trick you into scanning their code. They’d still need your number, so type it only on the site you opened yourself.' },
+    { title: 'On your phone already?', text: 'Then there’s nothing to scan or type. Tap the site’s link, say yes, and KinuKey takes you back.' },
+    { title: 'Sites it doesn’t know', text: 'KinuKey refuses them. For now it only knows a few made-up ones.' },
+  ]}
+>
+  <figure class="panel" aria-label="Signing in, in four pictures">
+    <ol class="scenes scenes-4">
+      {steps.map((step, i) => (
+        <li class="scene"><Fragment set:html={step.drawing} /><h2><i>{i + 1}</i>{step.title}</h2><p>{step.text}</p></li>
+      ))}
+    </ol>
+  </figure>
+</Guide>

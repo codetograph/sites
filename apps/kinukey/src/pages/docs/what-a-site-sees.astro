@@ -1,0 +1,43 @@
+---
+import { dot, icon, wall, wallDown } from '../../drawings';
+import Guide from '../../layouts/Guide.astro';
+
+const stays = [
+  { what: 'Your name', word: 'Stays' },
+  { what: 'Your cards', word: 'Stay' },
+  { what: 'Your secret key', word: 'Stays' },
+  { what: 'Other sites you use', word: 'Stay' },
+];
+// The heights of a card's heading and rows, as in guide.css. The wall's lines have to meet them.
+const [HEAD, ROW] = [58, 62];
+const middle = (row: number) => 1 + HEAD + ROW * row + ROW / 2;
+---
+
+<Guide
+  title="A site gets one thing from your phone"
+  description="When you sign in with KinuKey, a site gets your identity address. Your name, your cards and your key stay on your phone."
+  lead="When you sign in, that’s your identity address. Your name, your cards and your key stay where they are."
+  tested="Only with a made-up shop so far."
+  points={[
+    { title: 'It’s the same each time', text: 'That’s how the site knows it’s you again.' },
+    { title: 'Two sites can compare', text: 'If they share their lists, they can tell that the same person uses both.' },
+    { title: 'What you type is up to you', text: 'If you give a shop your name at checkout, the shop has it. KinuKey can’t take it back.' },
+  ]}
+>
+  <figure class="panel through" aria-label="A wall stands between your phone and Demo Shop. Only your identity address goes through.">
+    <div class="list list-phone">
+      <h2><Fragment set:html={icon('phone', 22)} />Your phone</h2>
+      <ul>
+        <li class="leaves"><Fragment set:html={dot(true)} /><span><b>Your identity address</b>The same each time</span></li>
+        {stays.map((each) => <li><Fragment set:html={dot(false)} /><span><b>{each.what}</b>{each.word}</span></li>)}
+      </ul>
+    </div>
+    <span class="joint"><Fragment set:html={wall(210, middle(4) + ROW / 2 + 1, middle(0), [1, 2, 3, 4].map(middle))} /><Fragment set:html={wallDown()} /></span>
+    <div class="list list-site">
+      <h2><Fragment set:html={icon('site', 22)} />Demo Shop gets</h2>
+      <ul>
+        <li class="leaves"><Fragment set:html={dot(true)} /><span><b>Your identity address</b>did:webvh:Qm…7Yt4</span></li>
+      </ul>
+    </div>
+  </figure>
+</Guide>

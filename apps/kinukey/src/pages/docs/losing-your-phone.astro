@@ -1,0 +1,32 @@
+---
+import { back, makeKit, openKit } from '../../drawings';
+import Guide from '../../layouts/Guide.astro';
+
+const steps = [
+  { drawing: makeKit(), title: 'Make your kit', text: 'It’s a locked file and a code on paper. Neither works alone.' },
+  { drawing: openKit(), title: 'Open it on a new phone', text: 'Bring the file, and type the code.' },
+  { drawing: back(), title: 'You’re back', text: 'It’s the same identity. The old phone can’t use it any more.' },
+];
+---
+
+<Guide
+  title="Lose your phone, keep your identity"
+  description="KinuKey’s recovery kit is a locked file and a code on paper. Together they bring the same identity back on a new phone."
+  lead="When you make your identity, you also make a recovery kit. It brings the same identity back on a new phone."
+  tested="On simulated phones. Moving to a second real phone hasn’t been tried yet."
+  points={[
+    { title: 'Keep the halves apart', text: 'Save the file to a cloud drive or a USB stick, and keep the code on paper. Someone with both could take over your identity.' },
+    { title: 'A kit works once', text: 'When you use it, you make a new one. The old one stops working.' },
+    { title: 'Nobody else can do this for you', text: 'We don’t have a copy. Without the kit, a lost phone means a lost identity.' },
+  ]}
+>
+  <figure class="panel" aria-label="Getting your identity back, in three pictures">
+    <ol class="scenes scenes-3">
+      {steps.map((step, i) => (
+        <li class="scene"><Fragment set:html={step.drawing} /><h2><i>{i + 1}</i>{step.title}</h2><p>{step.text}</p></li>
+      ))}
+    </ol>
+  </figure>
+
+  <p slot="more" class="guide-more">Your cards don’t come back by themselves. If you saved a card backup, you can read them again. To use one, you need a new copy from the office that made it.</p>
+</Guide>

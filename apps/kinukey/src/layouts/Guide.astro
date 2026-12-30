@@ -1,0 +1,68 @@
+---
+import DocsFooter from '../components/DocsFooter.astro';
+import DocsTop from '../components/DocsTop.astro';
+import { brand, guide } from '../docs-nav';
+import { icon } from '../drawings';
+import '../styles/guide.css';
+import Base from './Base.astro';
+
+interface Props {
+  /** The big heading. The short name for the path and the links is in docs-nav.ts. */
+  title: string;
+  description: string;
+  lead: string;
+  /** What has been tested, and what hasn't. */
+  tested: string;
+  points: readonly { title: string; text: string }[];
+}
+
+const { title, description, lead, tested, points } = Astro.props;
+const here = Astro.url.pathname.replace(/\/$/, '');
+const index = guide.findIndex((page) => page.href.replace(/\/$/, '') === here);
+if (index < 0) throw new Error(`${here} isn't in the guide's list in docs-nav.ts`);
+const page = guide[index]!;
+const previous = guide[index - 1] ?? { title: 'How KinuKey works', href: '/docs/' };
+const next = guide[index + 1];
+---
+
+<Base title={`${page.title} · How ${brand.name} works`} description={description}>
+  <DocsTop section="guide" />
+
+  <main class="wrap guide">
+    <nav class="path" aria-label="The guide">
+      <ol>
+        {guide.map((each, i) => (
+          <li class:list={{ done: i < index, here: i === index }}>
+            <a href={each.href} aria-current={i === index ? 'page' : undefined}><span class="path-dot"></span><span class="path-name">{each.title}</span></a>
+          </li>
+        ))}
+      </ol>
+      <p class="path-where" aria-hidden="true">{index + 1} of {guide.length} · {page.title}</p>
+    </nav>
+
+    <h1>{title}</h1>
+    <p class="guide-lead">{lead}</p>
+
+    <slot />
+
+    <div class="points">
+      {points.map((point) => (
+        <div><h2>{point.title}</h2><p>{point.text}</p></div>
+      ))}
+    </div>
+
+    <slot name="more" />
+
+    <p class="tested"><span>Works in tests</span>{tested}</p>
+
+    <nav class="turn" aria-label="Previous and next">
+      <a href={previous.href} class="turn-back"><Fragment set:html={icon('back')} />{previous.title}</a>
+      <a href={next?.href ?? '/docs/developers/'} class="turn-next">
+        <span><small>{next ? 'Next' : 'Building a site or an app?'}</small><b>{next?.title ?? 'Developer docs'}</b></span>
+        <Fragment set:html={icon('next', 26)} />
+      </a>
+    </nav>
+  </main>
+
+  <DocsFooter />
+</Base>

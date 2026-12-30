@@ -1,0 +1,42 @@
+---
+import { arrowDown, arrowRight, dot, icon } from '../../drawings';
+import Guide from '../../layouts/Guide.astro';
+
+const sealed = ['Full name', 'Date of birth', 'City'];
+const along = ['Who made the card', 'When it ends', 'The card’s signature'];
+---
+
+<Guide
+  title="Show one detail, not the whole card"
+  description="KinuKey holds digital cards. You can show a site that you’re over 18 and keep your name and birthday sealed."
+  lead="A card is a digital document that an office gives you, like a resident card. You can show one line and keep the rest sealed."
+  tested="On simulated phones, with made-up cards. No real office or shop uses it."
+  points={[
+    { title: 'You pick', text: 'If a site would like more than it needs, the extra details start switched off.' },
+    { title: 'Changes get noticed', text: 'The office signed every line. If someone changes one, the shop can tell.' },
+    { title: 'It can be recognized', text: 'The card’s signature is the same each time. Two shops could use it to tell it’s the same card.' },
+  ]}
+>
+  <figure class="panel through through-card" aria-label="Demo City Office gives you a card. You show Demo Shop one line of it, and the rest stays sealed.">
+    <div class="office"><span><Fragment set:html={icon('office', 36)} /></span><b>Demo City Office</b>makes and signs the card</div>
+    <span class="joint"><Fragment set:html={arrowRight(60)} /><Fragment set:html={arrowDown(40)} /></span>
+    <div class="list list-card">
+      <h2><Fragment set:html={icon('office', 22)} />Demo resident card</h2>
+      <ul>
+        <li class="leaves"><Fragment set:html={dot(true)} /><b>Over 18</b><strong>Yes</strong></li>
+        {sealed.map((each) => <li><Fragment set:html={dot(false)} /><b>{each}</b><span class="seal"><Fragment set:html={icon('lock', 16)} />Sealed</span></li>)}
+      </ul>
+    </div>
+    <span class="joint"><Fragment set:html={arrowRight(84)} /><Fragment set:html={arrowDown(52)} /></span>
+    <div class="list list-site">
+      <h2><Fragment set:html={icon('site', 22)} />Demo Shop gets</h2>
+      <ul>
+        <li class="leaves"><Fragment set:html={dot(true)} /><b>Over 18</b><strong>Yes</strong></li>
+      </ul>
+      <div class="along">
+        Every time, this goes along:
+        <ul>{along.map((each) => <li><Fragment set:html={dot(true, 10)} />{each}</li>)}</ul>
+      </div>
+    </div>
+  </figure>
+</Guide>

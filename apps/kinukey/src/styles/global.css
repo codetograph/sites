@@ -203,30 +203,31 @@ p { margin: 0; }
   .hero-mark { display: none; } /* the header already shows it just above */
 }
 
-/* Developers section (/docs) */
+/* Docs: the header is shared by the guide and the developer pages */
 .docs-banner { background: rgba(215, 96, 251, 0.1); border-bottom: 1px solid rgba(215, 96, 251, 0.35); }
 .docs-banner-row { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; padding-top: 10px; padding-bottom: 10px; font-size: 14px; }
 .docs-banner-tag { font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #e7a6fd; }
 .docs-header { border-bottom: 1px solid var(--line-soft); }
-.docs-header-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding-top: 18px; padding-bottom: 18px; }
+.docs-header-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 16px; padding-top: 14px; padding-bottom: 14px; }
 .docs-header .brand { display: flex; align-items: center; gap: 10px; }
 .docs-header .brand-mark { height: 36px; }
 .docs-header .brand-name { font-family: var(--display); font-weight: 700; font-size: 19px; }
 .docs-header .brand-by { font-family: var(--mono); font-size: 12px; color: var(--muted); }
-.docs-top-nav { display: flex; gap: 28px; font-size: 15px; }
-.docs-top-nav a { color: var(--body); }
-.docs-top-nav a[aria-current] { color: var(--accent); font-weight: 500; }
+.docs-top-nav { display: flex; gap: 28px; font-size: 16px; }
+.docs-top-nav a { display: flex; align-items: center; min-height: 44px; color: var(--body); }
+.docs-top-nav a[aria-current] { color: var(--accent); font-weight: 600; }
 
+/* Developer pages (/docs/developers) */
 .docs-grid { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 48px; }
 .docs-side { padding: 8px 24px 48px 0; border-right: 1px solid var(--line-soft); }
+.docs-pages { display: none; }
 .docs-group-title { margin-top: 22px; font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
 .docs-side a { display: block; margin-top: 4px; padding: 8px 12px; border-radius: 10px; color: var(--body); font-size: 15px; }
 .docs-side a:hover { color: var(--text); }
 .docs-side a[aria-current] { background: color-mix(in srgb, var(--accent) 10%, transparent); color: var(--text); font-weight: 500; }
 
 .docs-main { min-width: 0; max-width: 820px; padding: 48px 0 96px; font-size: 16px; line-height: 1.7; }
-.docs-crumb { font-family: var(--mono); font-size: 13px; color: var(--muted); }
-.docs-main h1 { margin-top: 12px; font-size: 44px; line-height: 1.1; }
+.docs-main h1 { font-size: 44px; line-height: 1.1; text-wrap: balance; }
 .docs-lead { margin-top: 16px; font-size: 19px; color: var(--body); }
 .docs-callout { margin-top: 28px; padding: 16px 20px; border-radius: 14px; border: 1px solid var(--accent); background: color-mix(in srgb, var(--accent) 8%, transparent); }
 .docs-callout-title { font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
@@ -257,10 +258,12 @@ p { margin: 0; }
 
 @media (max-width: 860px) {
   .docs-grid { grid-template-columns: 1fr; gap: 0; }
-  .docs-side { padding: 8px 0 20px; border-right: 0; border-bottom: 1px solid var(--line-soft); display: flex; flex-wrap: wrap; gap: 0 24px; }
-  .docs-group { flex: 1 1 140px; }
-  .docs-side a { padding: 8px 10px; min-height: 40px; }
-  .docs-main { padding: 32px 0 64px; }
+  .docs-side { padding: 0 0 16px; border-right: 0; }
+  .docs-side a { padding: 10px 12px; min-height: 44px; }
+  .js .docs-pages { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 48px; margin-top: 16px; padding: 0 16px; border-radius: 14px; border: 1px solid var(--line); background: var(--surface); color: var(--text); font: inherit; cursor: pointer; }
+  .docs-pages[aria-expanded='true'] svg { transform: rotate(180deg); }
+  .js .docs-side:not(.open) { display: none; }
+  .docs-main { padding: 28px 0 64px; }
   .docs-main h1 { font-size: 32px; }
   .docs-lead { font-size: 17px; }
   .docs-header .brand-by { display: none; }

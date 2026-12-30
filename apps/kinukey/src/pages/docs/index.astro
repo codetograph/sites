@@ -1,0 +1,65 @@
+---
+import DocsFooter from '../../components/DocsFooter.astro';
+import DocsTop from '../../components/DocsTop.astro';
+import { guide } from '../../docs-nav';
+import { fanDown, fanRight, icon, mark, tiles } from '../../drawings';
+import Base from '../../layouts/Base.astro';
+import '../../styles/guide.css';
+
+const sites = ['Demo Shop', 'Demo News', 'Demo Club'];
+---
+
+<Base
+  title="How KinuKey works · Guide"
+  description="KinuKey signs you in without passwords. See how it works in a few pictures, with no technical words."
+>
+  <DocsTop section="guide" />
+
+  <main class="wrap guide guide-front">
+    <h1>How KinuKey works</h1>
+    <p class="guide-lead">KinuKey is an app that signs you in without passwords. Your identity lives on your phone, and not with each site.</p>
+
+    <figure class="versus" aria-label="Signing in with passwords, and with KinuKey">
+      <div class="versus-side">
+        <h2>With passwords</h2>
+        <div class="accounts">
+          {sites.map((site) => (
+            <div class="account"><b><Fragment set:html={icon('site')} />{site}</b><span>Email</span><span>Password</span><span>Name</span></div>
+          ))}
+        </div>
+        <p>Every site keeps an account for you, and you keep a password for each.</p>
+      </div>
+      <div class="versus-side versus-kinukey">
+        <h2>With KinuKey</h2>
+        <div class="holder">
+          <div class="holder-phone"><Fragment set:html={mark(56, 'stamp')} /><b>You</b></div>
+          <div class="holder-lines"><Fragment set:html={fanRight()} /><Fragment set:html={fanDown()} /></div>
+          <div class="holder-sites">
+            {sites.map((site) => <div><Fragment set:html={mark(28)} /><b>{site}</b></div>)}
+          </div>
+        </div>
+        <p>You keep one identity, on your phone. A site gets only what you agree to.</p>
+      </div>
+    </figure>
+
+    <h2 class="guide-next">Five short pages, one picture each</h2>
+    <ol class="tiles">
+      {guide.map((page, i) => (
+        <li>
+          <a href={page.href}>
+            <Fragment set:html={tiles[i]} />
+            <span><b><i>{i + 1}</i>{page.title}</b><span>{page.text}</span></span>
+          </a>
+        </li>
+      ))}
+    </ol>
+
+    <a href="/docs/developers/" class="to-developers">
+      <Fragment set:html={icon('code', 28)} />
+      <span><b>Building a site or an app?</b><span>The code, the security model and the packages have their own pages.</span></span>
+      <em>Developer docs<Fragment set:html={icon('next')} /></em>
+    </a>
+  </main>
+
+  <DocsFooter />
+</Base>

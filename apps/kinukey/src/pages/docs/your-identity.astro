@@ -1,0 +1,37 @@
+---
+import { arrowDown, arrowRight, check, publicPage, stampedNote, stampOnPhone } from '../../drawings';
+import Guide from '../../layouts/Guide.astro';
+
+const parts = [
+  { drawing: stampOnPhone(), tag: 'Stays on your phone', title: 'Your secret key', text: 'It works like a stamp that only you have.' },
+  { drawing: stampedNote(), tag: 'Goes to a site', title: 'A stamped answer', text: 'Your phone makes a new one each time you sign in.' },
+  { drawing: publicPage(), tag: 'Public', title: 'Your public page', text: 'Anyone can look here to check that a stamp is yours.' },
+];
+---
+
+<Guide
+  title="Your identity has two halves"
+  description="A KinuKey identity is a secret key on your phone and a public page that lets anyone check it’s you."
+  lead="One half is a secret key that never leaves your phone. The other half is a public page that lets anyone check it’s you."
+  tested="The public pages aren’t online yet, so no real site can use them."
+  points={[
+    { title: 'Your key stays put', text: 'It’s made inside your phone’s own secure chip. KinuKey has no way to copy it out.' },
+    { title: 'Your page has an address', text: 'It’s called your identity address. It’s random, so it says nothing about you.' },
+    { title: 'Only you can change it', text: 'Every change carries your signature. Whoever stores the page could hide it, but can’t rewrite it.' },
+  ]}
+>
+  <figure class="panel halves" aria-label="Your phone stamps an answer, and a site compares the mark with your public page">
+    {parts.map((part, i) => (
+      <>
+        {i === 1 && <span class="joint"><Fragment set:html={arrowRight(44)} /><Fragment set:html={arrowDown(36)} /></span>}
+        {i === 2 && <span class="joint"><Fragment set:html={check(44)} /></span>}
+        <div class="scene">
+          <Fragment set:html={part.drawing} />
+          <span class="scene-tag">{part.tag}</span>
+          <h2>{part.title}</h2>
+          <p>{part.text}</p>
+        </div>
+      </>
+    ))}
+  </figure>
+</Guide>

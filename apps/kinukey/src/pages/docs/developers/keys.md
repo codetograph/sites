@@ -1,20 +1,21 @@
 ---
-layout: ../../layouts/Docs.astro
+layout: ../../../layouts/Docs.astro
 title: Keys and algorithms
 description: P-256 and Ed25519 in KinuKey, where each key lives, and what the phone's hardware really covers.
 lead: P-256 and Ed25519, where each key lives, and what hardware really covers.
 ---
 
-## Two keys with separate jobs
+## Keys with separate jobs
 
 | Key | Algorithm | iPhone | Android |
 | --- | --- | --- | --- |
-| Holder, for signing in | P-256 with ES256 | Secure Enclave | StrongBox if the phone has one, otherwise its trusted environment (TEE) |
-| Update, for signing the history | Ed25519 | Software key in the Keychain, on this device only | Software key, encrypted by a key in the Android Keystore |
+| Holder, for signing in and sharing | P-256 with ES256 | Secure Enclave | StrongBox if the phone has one, otherwise its trusted environment (TEE) |
+| First update key, for the history's first entry | Ed25519 | Software key in the Keychain, removed after it has signed | Software key, encrypted by a key in the Android Keystore, removed after it has signed |
+| Next key, for each later entry | Ed25519 | Sealed in the recovery kit, off the phone | The same |
 
-did:webvh 1.0 requires Ed25519 for its signatures, and the Secure Enclave doesn't offer it. So the update key is a software key. It's in the app's memory while it signs, and it must never be described as a hardware key.
+did:webvh 1.0 requires Ed25519 for its signatures, and the Secure Enclave doesn't offer it. So update keys are software keys. They're in the app's memory while they sign, and must never be described as hardware keys.
 
-The two keys never stand in for each other. The holder key is listed for signing in only and can't change the identity.
+The keys never stand in for each other. The holder key is listed for signing in only and can't change the identity. After the first entry, no key on the phone can.
 
 ## No quiet downgrade
 
@@ -45,13 +46,21 @@ A holder key accepts only `hardware` unless you say otherwise. `presence: "each-
 
 There is no call that returns a private key.
 
+## The recovery kit
+
+The next key is made in memory, sealed into the kit and wiped. The file is sealed with XChaCha20-Poly1305. Its key comes from the recovery code through HKDF-SHA256, with a random salt.
+
+The code is 120 random bits, written as six groups of four. It uses 32 signs and leaves out I, L, O and U. Nobody can guess it, so a slow password function would add nothing.
+
+A card backup is a separate file. The phone can lock one at any time without knowing the code, and only the code opens it.
+
 ## Signatures
 
 - P-256 signatures are 64 bytes, `r` then `s`, over a SHA-256 hash.
 - Phones return either of the two valid forms of `s`, so KinuKey accepts both, as ES256 does.
 - Ed25519 follows RFC 8032.
 
-Signatures are checked with `@noble/curves`.
+Signatures are checked with `@noble/curves`, and the kit is sealed with the other noble libraries.
 
 ## Known limits
 

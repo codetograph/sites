@@ -50,7 +50,14 @@ No page, folder, redirect, catch-all or service worker may cover them. A docs ve
 
 ## Developers section
 
-RakaSync, PiriLock, TupLedger and KinuKey each have a docs area at `/docs`, written in Markdown under `src/pages/docs/` with the shared `src/layouts/Docs.astro` layout. The sidebar comes from each app's `src/docs-nav.ts`; add a page there when you add a file.
+RakaSync, PiriLock and TupLedger have a docs area at `/docs`, and KinuKey has its developer pages at `/docs/developers`, written in Markdown under `src/pages/docs/` with the shared `src/layouts/Docs.astro` layout. The sidebar comes from each app's `src/docs-nav.ts`; add a page there when you add a file.
+
+KinuKey's `/docs` is a guide for anyone: a front page and five short pages, one picture each, without code.
+
+- The order and the short names are in `guide` in `apps/kinukey/src/docs-nav.ts`. Each page is an `.astro` file that uses `src/layouts/Guide.astro`.
+- The drawings are SVG strings in `src/drawings.ts`, made while the site is built. Pink is what leaves the phone, or what's yours. A gray ring is what stays.
+- Every page ends with one line on what has been tested. When something passes on a real phone or goes online, change that line, the developer pages and the labels on the home page together.
+- The old addresses of the developer pages forward from `netlify.toml`, below the two forced rules.
 
 ## Logos
 

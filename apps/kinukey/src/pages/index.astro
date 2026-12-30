@@ -4,24 +4,24 @@ import Base from '../layouts/Base.astro';
 const features = [
   { status: 'works', title: 'Sign in without a password', text: 'A site sends a one-time request. KinuKey shows who is asking, and your phone signs the answer once it knows it’s you.' },
   { status: 'works', title: 'Locked to you', text: 'Your wallet is encrypted, and only your face, finger or passcode opens it. After a minute away, it locks again.' },
-  { status: 'works', title: 'A history anyone can check', text: 'Each change to your identity is signed and added to a history that holds keys, never names. Putting it online comes next.' },
-  { status: 'planned', title: 'A recovery kit you keep', text: 'An encrypted file off the phone and a short code on paper. Together they bring the same identity back on a new phone.' },
-  { status: 'planned', title: 'Cards that share one detail', text: 'Hold signed digital cards, and show a site that you’re over 18 without your name or your birthday.' },
+  { status: 'works', title: 'A history anyone can check', text: 'Each change to your identity is signed and added to a history that holds keys, never names. It has no public place online yet.' },
+  { status: 'works', title: 'A recovery kit you keep', text: 'An encrypted file off the phone and a short code on paper. Together they bring the same identity back on a new phone.' },
+  { status: 'works', title: 'Cards that share one detail', text: 'Hold signed digital cards, and show a site that you’re over 18 without your name or your birthday.' },
   { status: 'unpublished', title: 'Parts for other apps', text: 'The wallet is built from separate TypeScript packages, so other apps can sign people in with KinuKey too.' },
 ];
-const statusText: Record<string, string> = { works: 'Works in tests', planned: 'Planned', unpublished: 'Not published yet' };
+const statusText: Record<string, string> = { works: 'Works in tests', unpublished: 'Not published yet' };
 
 const steps = [
   { tag: '1 · Site', title: 'Asks', text: 'It sends a one-time request that works for two minutes, for that site only.' },
   { tag: '2 · You', title: 'See who’s asking', text: 'KinuKey shows the site’s name and what would leave your phone. Sites it doesn’t know are refused.' },
   { tag: '3 · Phone', title: 'Signs', text: 'Your face, finger or passcode unlocks the signing key. KinuKey has no way to copy that key out.', hi: true },
-  { tag: '4 · Site', title: 'Checks', text: 'It looks up your public history, so a key you have replaced no longer works.' },
+  { tag: '4 · Site', title: 'Checks', text: 'It looks up your public history, then waits for a number that only your phone shows. Type it, and you’re in.' },
 ];
 
 const sees = [
   { what: 'You sign in', status: 'Works in tests', gets: 'Your identity address, the same each time', stays: 'Your name, your cards and your keys' },
-  { what: 'You show you’re over 18', status: 'Planned', gets: '“Over 18: yes”, who issued the card, when it ends, and a signature that’s the same each time', stays: 'Your name, your birthday and the rest of the card' },
-  { what: 'A site looks you up', status: 'Planned', gets: 'Your public keys and when they changed', stays: 'Names, cards and where you’ve signed in' },
+  { what: 'You show you’re over 18', status: 'Works in tests', gets: '“Over 18: yes”, who issued the card, when it ends, and a signature that’s the same each time', stays: 'Your name, your birthday and the rest of the card' },
+  { what: 'A site looks you up', status: 'Works in tests', gets: 'Your public keys and when they changed', stays: 'Names, cards and where you’ve signed in' },
 ];
 ---
 
@@ -47,7 +47,8 @@ const sees = [
         <a href="#how">How it works</a>
         <a href="#sees">What a site sees</a>
         <a href="#status">Where it stands</a>
-        <a href="/docs/">Developers</a>
+        <a href="/docs/">Guide</a>
+        <a href="/docs/developers/">Developers</a>
       </nav>
     </div>
   </header>
@@ -116,7 +117,7 @@ const sees = [
         <h2 class="section-title title-wide">An identity you hold, not one each site holds for you.</h2>
         <div class="features">
           {features.map((f) => (
-            <div class:list={['feature', { 'feature-planned': f.status === 'planned' }]}>
+            <div class="feature">
               <span class:list={['status', `status-${f.status}`]}>{statusText[f.status]}</span>
               <h3>{f.title}</h3>
               <p>{f.text}</p>
@@ -130,7 +131,7 @@ const sees = [
       <div class="wrap section reveal">
         <div class="label">02 / How it works</div>
         <h2 class="section-title">One request, and you’re in.</h2>
-        <p class="muted intro">This works today on a test iPhone and a simulated Android phone, with a made-up shop.</p>
+        <p class="muted intro">This works in tests, with a made-up shop. The number at the end is new and hasn’t been tried on a phone yet. <a href="/docs/">See it in pictures</a></p>
         <ol class="steps flow">
           {steps.map((s) => (
             <li class:list={['step', { 'step-on': s.hi }]}><span class="step-tag">{s.tag}</span><span class="step-title">{s.title}</span><span class="step-text">{s.text}</span></li>
@@ -182,18 +183,18 @@ const sees = [
         <div class="roadmap">
           <div class="plan plan-now">
             <div class="plan-tag">Now · Built, being checked</div>
-            <h3>Keys, lock and sign-in</h3>
-            <ul><li>Keys made and kept on the phone</li><li>Encrypted wallet that locks itself</li><li>Sign-in with a screen that asks first</li><li>Passed on a real iPhone, Android is next</li></ul>
+            <h3>The whole wallet, in tests</h3>
+            <ul><li>Keys, lock and sign-in</li><li>Recovery kit: a file and a paper code</li><li>Made-up cards that share one detail</li><li>Keys and lock passed on a real iPhone, the rest on simulated phones</li></ul>
           </div>
           <div class="plan">
             <div class="plan-tag plan-tag-later">Next</div>
-            <h3>Identity and recovery</h3>
-            <ul><li>Create your identity and put its history online</li><li>Recovery kit: a file and a paper code</li><li>Move the same identity to a new phone</li></ul>
+            <h3>Real phones, and a place online</h3>
+            <ul><li>Every check on a real iPhone and a real Android phone</li><li>The number step, tried on a phone</li><li>A public place for identity histories</li></ul>
           </div>
           <div class="plan plan-dashed">
             <div class="plan-tag plan-tag-later">Later</div>
-            <h3>Cards and a private alpha</h3>
-            <ul><li>Get a card from a made-up issuer</li><li>Share one detail and keep the rest</li><li>Outside review before any real ID</li></ul>
+            <h3>Outside review and a private alpha</h3>
+            <ul><li>An outside security review</li><li>A small group tries it with made-up data</li><li>No real ID before that review</li></ul>
           </div>
         </div>
       </div>
@@ -218,10 +219,9 @@ const sees = [
 
   .status { display: block; margin-bottom: 10px; font-family: var(--mono); font-size: 12px; }
   .status-works { color: #7fe0b0; }
-  .status-planned { color: var(--muted); }
   .status-unpublished { color: #ffc46b; }
-  .feature-planned { background: transparent; border-style: dashed; }
 
+  .intro a { color: var(--accent); }
   .flow { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
   .step-on { border-color: var(--accent); background: rgba(240, 111, 210, 0.07); }
   .plan-now { background: rgba(240, 111, 210, 0.06); }

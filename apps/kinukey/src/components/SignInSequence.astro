@@ -1,0 +1,88 @@
+---
+import { icon, type IconName } from '../drawings';
+
+type Lane = 'site' | 'kinukey' | 'page';
+const lanes: Record<Lane, { name: string; x: number; icon: IconName }> = {
+  site: { name: 'Your site', x: 110, icon: 'site' },
+  kinukey: { name: 'KinuKey', x: 370, icon: 'phone' },
+  page: { name: 'Public page', x: 630, icon: 'page' },
+};
+const steps: { from: Lane; to: Lane; title: string; text: string }[] = [
+  { from: 'site', to: 'kinukey', title: 'A one-time request', text: 'As a code to scan, or a link to tap' },
+  { from: 'kinukey', to: 'kinukey', title: 'The person says yes', text: 'After they see who’s asking' },
+  { from: 'kinukey', to: 'site', title: 'A signed answer', text: 'Works once, on your site only' },
+  { from: 'site', to: 'page', title: 'Is that their key?', text: 'You read their public page and check' },
+  { from: 'site', to: 'kinukey', title: 'A six-digit number', text: 'Or a way back, on one phone' },
+  { from: 'kinukey', to: 'site', title: 'They type it on your page', text: 'Now sign them in' },
+];
+const TOP = 66;
+const STEP = 80;
+const height = TOP + STEP * steps.length + 10;
+const who = ({ from, to }: (typeof steps)[number]) =>
+  from === to ? lanes[from].name : `${lanes[from].name} to ${lanes[to].name.replace(/^[YP]/, (first) => first.toLowerCase())}`;
+
+const drawn = steps.map((step, i) => {
+  const alone = step.from === step.to;
+  const y = TOP + STEP * i;
+  const [from, to] = [lanes[step.from].x, lanes[step.to].x];
+  const way = Math.sign(to - from);
+  return {
+    ...step,
+    alone,
+    line: y + 52,
+    path: `M${from + 6 * way} ${y + 52}H${to - 9 * way}m${-9 * way} -6l${9 * way} 6l${-9 * way} 6`,
+    left: alone ? lanes.kinukey.x + 18 : step.to === 'page' ? lanes.kinukey.x + 12 : lanes.site.x + 10,
+    top: alone ? y + 22 : y + 4,
+  };
+});
+---
+
+<figure class="sequence" aria-label="Six steps between your site, KinuKey and the public page">
+  <div class="sequence-lanes" style={`height: ${height}px`}>
+    <svg width="740" height={height} viewBox={`0 0 740 ${height}`} fill="none" aria-hidden="true">
+      {Object.values(lanes).map(({ x }) => <path d={`M${x} 50V${height}`} stroke="#2a3a41" stroke-width="2" stroke-dasharray="2 7" stroke-linecap="round" />)}
+      {drawn.map((step) => step.alone
+        ? <circle cx={lanes[step.from].x} cy={step.line - 8} r="7" fill="#f06fd2" />
+        : <path d={step.path} stroke="#f06fd2" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />)}
+    </svg>
+    {Object.entries(lanes).map(([key, lane]) => (
+      <span class:list={['lane', { 'lane-kinukey': key === 'kinukey' }]} style={`left: ${lane.x - 75}px`} aria-hidden="true"><Fragment set:html={icon(lane.icon)} />{lane.name}</span>
+    ))}
+    <ol>
+      {drawn.map((step, i) => (
+        <li style={`left: ${step.left}px; top: ${step.top}px`}><span class="unseen">{who(step)}: </span><b>{i + 1}. {step.title}</b>{step.text}</li>
+      ))}
+    </ol>
+  </div>
+  <ol class="sequence-list">
+    {steps.map((step, i) => (
+      <li><i>{i + 1}</i><div><small>{who(step)}</small><b>{step.title}</b>{step.text}</div></li>
+    ))}
+  </ol>
+</figure>
+
+<style>
+  .sequence { container-type: inline-size; margin: 32px 0 0; padding: 32px 24px; border-radius: 28px; border: 1px solid var(--line-soft); background: var(--deep); }
+  .sequence ol { list-style: none; margin: 0; padding: 0; }
+  .sequence b { display: block; font-weight: 600; color: var(--text); }
+
+  .sequence-lanes { display: none; position: relative; width: 740px; margin: 0 auto; }
+  .lane { position: absolute; top: 0; width: 150px; height: 44px; display: flex; align-items: center; justify-content: center; gap: 8px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); font-size: 15px; font-weight: 600; }
+  .lane :global(svg) { color: var(--body); }
+  .lane-kinukey { border-color: var(--accent); }
+  .lane-kinukey :global(svg) { color: var(--accent); }
+  .sequence-lanes li { position: absolute; width: 240px; background: var(--deep); font-size: 13px; line-height: 1.4; color: var(--muted); }
+  .sequence-lanes b { font-size: 14.5px; }
+  .unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+  .sequence-list { display: flex; flex-direction: column; gap: 18px; }
+  .sequence-list li { display: flex; gap: 14px; font-size: 15px; line-height: 1.5; color: var(--body); }
+  .sequence-list i { flex: none; font: 500 18px/1.4 var(--mono); color: var(--accent); }
+  .sequence-list small { display: block; font-family: var(--mono); font-size: 13px; line-height: 1.6; color: var(--muted); }
+  .sequence-list b { font-size: 16px; line-height: 1.4; }
+
+  @container (min-width: 740px) {
+    .sequence-lanes { display: block; }
+    .sequence-list { display: none; }
+  }
+</style>

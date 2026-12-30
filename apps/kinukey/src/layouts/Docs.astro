@@ -1,9 +1,14 @@
 ---
+import DocsFooter from '../components/DocsFooter.astro';
+import DocsTop from '../components/DocsTop.astro';
+import SignInSequence from '../components/SignInSequence.astro';
+import { brand, nav } from '../docs-nav';
+import { icon } from '../drawings';
 import Base from './Base.astro';
-import { brand, nav, banner } from '../docs-nav';
 
 interface Props {
-  frontmatter: { title: string; description: string; lead?: string; published?: boolean };
+  /** `sequence` draws the six steps of a sign-in under the lead. */
+  frontmatter: { title: string; description: string; lead?: string; published?: boolean; sequence?: boolean };
 }
 
 const { frontmatter } = Astro.props;
@@ -15,28 +20,13 @@ const next = index >= 0 ? items[index + 1] : undefined;
 ---
 
 <Base title={`${frontmatter.title} · ${brand.name} docs`} description={frontmatter.description}>
-  {banner && (
-    <div class="docs-banner">
-      <div class="wrap docs-banner-row"><span class="docs-banner-tag">{banner.tag}</span><span>{banner.text}</span></div>
-    </div>
-  )}
-
-  <header class="docs-header">
-    <div class="wrap docs-header-row">
-      <a href="/" class="brand">
-        <img src={brand.logo} width="32" height="36" alt={`${brand.name} logo`} class="brand-mark" />
-        <span class="brand-name">{brand.name}</span>
-        <span class="brand-by">by codetograph</span>
-      </a>
-      <nav class="docs-top-nav" aria-label="Main">
-        <a href="/">Product</a>
-        <a href="/docs/" aria-current="page">Developers</a>
-      </nav>
-    </div>
-  </header>
+  <DocsTop section="developers" />
 
   <div class="wrap docs-grid">
-    <nav class="docs-side" aria-label="Developers">
+    <button class="docs-pages" type="button" aria-expanded="false" aria-controls="site-menu" data-menu-toggle>
+      All developer pages<Fragment set:html={icon('down')} />
+    </button>
+    <nav id="site-menu" class="docs-side" aria-label="Developer pages">
       {nav.map((group) => (
         <div class="docs-group">
           <div class="docs-group-title">{group.title}</div>
@@ -48,13 +38,13 @@ const next = index >= 0 ? items[index + 1] : undefined;
     </nav>
 
     <main class="docs-main">
-      <div class="docs-crumb">Developers / {frontmatter.title}</div>
       <h1>{frontmatter.title}</h1>
       {frontmatter.lead && <p class="docs-lead">{frontmatter.lead}</p>}
+      {frontmatter.sequence && <SignInSequence />}
       {frontmatter.published !== false && (
         <div class="docs-callout">
-          <div class="docs-callout-title">Not published yet</div>
-          <p>The KinuKey packages are in development and not on npm yet. These pages show the API as it stands today, and it may change before the first release.</p>
+          <div class="docs-callout-title">Not on npm yet</div>
+          <p>The KinuKey packages are still in development. These pages show the calls as they are today, and they may change before the first release.</p>
         </div>
       )}
       <div class="prose">
@@ -69,10 +59,5 @@ const next = index >= 0 ? items[index + 1] : undefined;
     </main>
   </div>
 
-  <footer class="site-footer">
-    <div class="wrap footer-row">
-      <span>{brand.name} {brand.footer} <a href="https://codetograph.com">codetograph</a></span>
-      <span>© 2026 codetograph</span>
-    </div>
-  </footer>
+  <DocsFooter />
 </Base>
