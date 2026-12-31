@@ -39,14 +39,14 @@ All of them build from `main`, each only when something in its own folder change
 
 ## Paths the KinuKey site leaves free
 
-People's identity histories will share kinukey.codetograph.com with the site, so the site stays off these paths:
+People's identity histories share kinukey.codetograph.com with the site, so the site stays off these paths:
 
 | Path | Who answers |
 | --- | --- |
-| `/dids/*`, `/v1/*` | The identity histories. Until they are online, two forced rules in `apps/kinukey/netlify.toml` answer 404 |
+| `/dids/*`, `/v1/*` | The host of identity histories. Two forced, signed rules in `apps/kinukey/netlify.toml` pass everything on to it |
 | `/.well-known/*` | The site, but only on purpose. Phones and other wallets look for files here |
 
-No page, folder, redirect, catch-all or service worker may cover them. A docs version goes under `/docs/v1`, never `/v1`.
+No page, folder, redirect, catch-all or service worker may cover them. To take the host off the website, point both rules back at `/not-found.txt` with status 404. A docs version goes under `/docs/v1`, never `/v1`.
 
 ## Developers section
 
