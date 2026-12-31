@@ -117,11 +117,18 @@ import Base from '../layouts/Base.astro';
           <h2 class="section-title">Products built on the engines.</h2>
           <p class="muted">The first SaaS products are on the way. Each one starts from an engine above.</p>
         </div>
-        <div class="grid-auto">
-          <div class="card dashed product">
-            <span class="tag tag-plain">Coming soon</span>
-            <span class="card-title faded">First product</span>
-            <span class="card-body faded">Built on TupLedger.</span>
+        <div class="products-grid">
+          <div class="card ganukeep">
+            <div class="ganukeep-words">
+              <span class="tag tag-cyan">Product 01 · Coming soon</span>
+              <span class="card-title">GanuKeep</span>
+              <span class="card-body">A home inventory app that shows your home as a small 3D model. Search for something, and the box it’s in stands out.</span>
+              <span class="stack">Built on TupLedger</span>
+            </div>
+            <figure class="ganukeep-home">
+              <img src="/products/ganukeep-home.webp" width="780" height="875" loading="lazy" decoding="async" alt="A small model of a house, cut open to show an attic, a closet, a bedroom, a garage and a kitchen with labeled boxes on the shelves" />
+              <figcaption>Early design</figcaption>
+            </figure>
           </div>
           <div class="card dashed product">
             <span class="tag tag-plain">Coming soon</span>
@@ -217,6 +224,17 @@ import Base from '../layouts/Base.astro';
   .products-head .section-title { margin-top: 0; }
   .products-head p { max-width: 420px; }
 
+  /* Three columns like the engines above, with GanuKeep across two of them. */
+  .products-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  .ganukeep { grid-column: span 2; display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 32px; }
+  .ganukeep-words { display: flex; flex-direction: column; gap: 14px; }
+  .ganukeep .card-title { font-size: 34px; }
+  .ganukeep .card-body { font-size: 17px; }
+  .ganukeep .stack { margin-top: auto; }
+  .ganukeep-home { margin: 0; display: flex; flex-direction: column; gap: 4px; }
+  .ganukeep-home img { display: block; width: 100%; height: auto; }
+  .ganukeep-home figcaption { font-family: var(--mono); font-size: 12px; text-align: center; color: var(--muted); }
+
   .principles { border-top: 1px solid var(--line-soft); }
   .principles-grid { margin-top: 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 36px; }
   .principles-grid h3 { font-size: 20px; font-weight: 600; letter-spacing: -0.01em; }
@@ -226,6 +244,11 @@ import Base from '../layouts/Base.astro';
   .footer-row { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; padding-top: 32px; padding-bottom: 32px; font-size: 14px; color: var(--muted); }
   .footer-links { display: flex; gap: 24px; flex-wrap: wrap; }
   .footer-links a { color: var(--body); }
+
+  @media (max-width: 1019px) {
+    .products-grid { grid-template-columns: minmax(0, 1fr); }
+    .ganukeep { grid-column: auto; }
+  }
 
   @media (max-width: 720px) {
     .header-row { padding-top: 18px; padding-bottom: 18px; }
@@ -255,10 +278,17 @@ import Base from '../layouts/Base.astro';
     .products-head { margin: 12px 0 24px; gap: 12px; }
     .product { min-height: 0; }
     .product .card-title { font-size: 20px; }
+    .ganukeep .card-title { font-size: 24px; }
+    .ganukeep .card-body { font-size: 15px; }
     .principles-grid { margin-top: 24px; gap: 22px; }
     .principles-grid h3 { font-size: 18px; }
 
     .footer-row { flex-direction: column; gap: 10px; padding-top: 24px; padding-bottom: 24px; }
     .footer-links { flex-direction: column; gap: 10px; }
+  }
+
+  @media (max-width: 600px) {
+    .ganukeep { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+    .ganukeep-home { width: 100%; max-width: 300px; margin: 0 auto; }
   }
 </style>
