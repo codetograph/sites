@@ -1,0 +1,48 @@
+---
+import { backThroughPeople, givePieces, icon, twoPieces, waitAWeek } from '../../drawings';
+import Guide from '../../layouts/Guide.astro';
+
+const steps = [
+  { drawing: givePieces(), title: 'Give out three pieces', text: 'Each person keeps one: in KinuKey, on a printed card or in a locked file.' },
+  { drawing: twoPieces(), title: 'Two of them help', text: 'Put both pieces on your new phone, and make a new kit.' },
+  { drawing: waitAWeek(), title: 'Wait 7 days', text: 'Your old phone asks if this is you. If it isn’t, stop it there.' },
+  { drawing: backThroughPeople(), title: 'You’re back', text: 'It’s the same identity. The old phone can’t use it any more.' },
+];
+const keeping = [
+  { title: 'It’s safe to keep', text: 'The piece shows you nothing about them, and they see nothing of yours.' },
+  { title: 'Be sure it’s them', text: 'Give it back when you meet, or call them yourself on the number you’ve always had.' },
+  { title: 'Never in a hurry', text: 'If someone rushes you, stop. KinuKey never asks you for a piece, and neither do we.' },
+];
+---
+
+<Guide
+  title="Two people you trust can bring you back"
+  description="Choose three people while everything still works. If your phone and your recovery kit are both gone, any two of them can bring the same KinuKey identity back."
+  lead="You choose three people while everything still works. If your phone and your recovery kit are both gone, any two of them can bring the same identity back."
+  tested="In our own tests, and on one real iPhone."
+  planned="Before the first release: a printed card, the warning and a full 7-day wait on real phones, Android too, and an outside review."
+  points={[
+    { title: 'One piece alone does nothing', text: 'It says nothing about you, and nobody can sign in with it. All it shows is that someone uses KinuKey.' },
+    { title: 'You can stop it', text: 'If it isn’t you, open KinuKey on your old phone and stop it. That works once. If they try again, only your recovery kit can.' },
+    { title: 'Two of them could do it without you', text: 'You’d have 7 days to notice. So pick people who’d never team up, and open KinuKey now and then.' },
+  ]}
+>
+  <figure class="panel" aria-label="Getting your identity back with two of three people, in four pictures">
+    <ol class="scenes scenes-4">
+      {steps.map((step, i) => (
+        <li class="scene"><Fragment set:html={step.drawing} /><h2><i>{i + 1}</i>{' '}{step.title}</h2><p>{step.text}</p></li>
+      ))}
+    </ol>
+  </figure>
+
+  <Fragment slot="more">
+    <p class="guide-more">Your kit is still the quickest way back, with no wait. You also need it to choose your people. Keep a list of who they are away from your phone, because we don’t know. Your cards don’t come back this way, so you need new copies.</p>
+
+    <section class="keeper">
+      <h2><Fragment set:html={icon('person', 26)} />Did someone ask you to keep a piece?</h2>
+      <div class="keeper-points">
+        {keeping.map((each) => <div><h3>{each.title}</h3><p>{each.text}</p></div>)}
+      </div>
+    </section>
+  </Fragment>
+</Guide>

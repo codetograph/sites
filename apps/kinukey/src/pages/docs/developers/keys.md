@@ -12,6 +12,7 @@ lead: P-256 and Ed25519, where each key lives, and what hardware really covers.
 | Holder, for signing in and sharing | P-256 with ES256 | Secure Enclave | StrongBox if the phone has one, otherwise its trusted environment (TEE) |
 | First update key, for the history's first entry | Ed25519 | Software key in the Keychain, removed after it has signed | Software key, encrypted by a key in the Android Keystore, removed after it has signed |
 | Next key, for each later entry | Ed25519 | Sealed in the recovery kit, off the phone | The same |
+| The people's next key, if the person chose people | Ed25519 | In three pieces, one with each person | The same |
 
 did:webvh 1.0 requires Ed25519 for its signatures, and the Secure Enclave doesn't offer it. So update keys are software keys. They're in the app's memory while they sign, and must never be described as hardware keys.
 

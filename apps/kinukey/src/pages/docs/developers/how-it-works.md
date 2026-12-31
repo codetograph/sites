@@ -13,21 +13,37 @@ lead: A phone holds the signing key, a public history says which key counts, and
 | The identity history | Lists the identity's public keys and every change to them, each change signed. The guide calls it the public page | Anyone, once it's online |
 | The site | Sends a challenge, checks the answer against the history, and finishes on its own page | Gets the identity address, and nothing else at sign-in |
 
-## One key on the phone, one in the kit
+## The keys, and what each can change
 
 | Key | Job | Where it is | Can it change the identity? |
 | --- | --- | --- | --- |
 | Holder key | Signs sign-in answers and shared details | In the phone's secure hardware | No |
 | First update key | Signs the history's first entry | On the phone for a few seconds, then removed | Only that one entry |
-| Next key | Signs the next entry, whenever there is one | Sealed in the recovery kit, and nowhere else | Yes, once |
+| Kit's next key | Signs the next entry, whenever there is one | Sealed in the recovery kit, and nowhere else | Yes, once |
+| People's next key | Signs the next entry if the kit is gone | Nowhere as a whole. Any two of three people's pieces make it | Yes, once, after 7 days |
 
-Every entry in the history commits to a hash of the next key before anyone sees that key. This is called pre-rotation, and KinuKey never makes an identity without it. So once an identity is made, no key on the phone can change it. Only the kit can.
+Every entry in the history commits to a hash of the next key before anyone sees that key. This is called pre-rotation, and KinuKey never makes an identity without it. So once an identity is made, no key on the phone can change it. Only the kit can, or two of the three people if the person chose any.
 
 ## The recovery kit
 
-The kit is a small file, sealed with a code of 120 random bits that the person writes on paper. KinuKey opens the file again from where it was saved, and asks for the last group of the code, before it saves or publishes an identity.
+The kit is a small file, sealed with a code of 120 random bits that the person keeps on paper or in a password manager. KinuKey opens the file again from where it was saved, and asks for the last group of the code, before it saves or publishes an identity.
 
 Using a kit signs one entry and wipes its key. The same step makes a new next key, a new file and a new code, and the old kit is used up. On a new phone, that entry also lists the new phone's holder key. The old phone notices within an hour and stops signing, and sites refuse it from the first moment.
+
+## Recovery through people
+
+This is off until the person switches it on, and only the kit can do that. From then on the history commits to two next keys, the kit's and the people's. They don't count the same.
+
+| Who | When it counts | What it can change |
+| --- | --- | --- |
+| The kit | At once, and always first | A new kit, and the people: the same, others or none |
+| Two of the three people | After 7 days at the host | A new kit, and nothing about people. Their pieces are used up |
+
+The people's key comes from 128 random bits, split into three pieces with Shamir's method. One piece says nothing about the key.
+
+The history has no notion of waiting, so the host keeps the 7 days. While they run, the phone that has the identity can stop the change once. A second try waits 14 days, and only the kit can stop that one.
+
+Anyone who reads the history can tell that an identity has people, but not who they are. [People you trust](/docs/people-you-trust/) shows it in pictures.
 
 ## The identity address
 

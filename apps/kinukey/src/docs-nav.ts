@@ -17,6 +17,7 @@ export const guide = [
   { title: 'What a site sees', text: 'Your identity address, not your name', href: '/docs/what-a-site-sees/' },
   { title: 'Showing one detail', text: '“Over 18”, without your birthday', href: '/docs/one-detail/' },
   { title: 'Losing your phone', text: 'Get the same identity back', href: '/docs/losing-your-phone/' },
+  { title: 'People you trust', text: 'Two of three can bring you back', href: '/docs/people-you-trust/' },
 ];
 
 /** For people who build with KinuKey. */

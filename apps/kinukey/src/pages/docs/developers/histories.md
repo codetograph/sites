@@ -5,7 +5,7 @@ description: Create a did:webvh identity history, replace its keys, put it onlin
 lead: Create one, replace its keys, put it online and check it, using test keys.
 ---
 
-KinuKey's identities use [did:webvh](https://identity.foundation/didwebvh/) version 1.0. A history is a list of signed entries. Each entry holds a hash of the one before it, the current public keys and a commitment to the next key. The guide calls this [the public page](/docs/your-identity/).
+KinuKey's identities use [did:webvh](https://identity.foundation/didwebvh/) version 1.0. A history is a list of signed entries. Each entry holds a hash of the one before it, the current public keys and a commitment to the next key, or to two of them once the person has chosen people. The guide calls this [the public page](/docs/your-identity/).
 
 ## Create one
 
@@ -40,7 +40,7 @@ A history is public and can't forget. Keep `path` random, and never put a name o
 
 ## Replace its keys
 
-The next key, committed to in the first entry, signs the second one. The address stays the same. In the wallet, that key only comes from a recovery kit.
+The next key, committed to in the first entry, signs the second one. The address stays the same. In the wallet, that key comes from a recovery kit, or from two of the [three people](/docs/developers/how-it-works/#recovery-through-people) that the owner chose.
 
 ```ts
 import { rotate } from "@codetograph/kinukey-did-webvh";

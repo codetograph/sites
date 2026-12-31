@@ -14,6 +14,7 @@ A site needs `wallet-core` and `did-webvh`, and `credentials` if it asks for det
 | `@codetograph/kinukey-credentials` | Checking cards, issuers and cancelled cards | Node and phones |
 | `@codetograph/kinukey-protocol-openid` | Getting a card and sharing from it, the wallet's side | Node and phones |
 | `@codetograph/kinukey-recovery` | The recovery kit, its code, and card backups | Node and phones |
+| `@codetograph/kinukey-people` | Recovery through people: their key, its pieces, how they travel, and the printed card | Node and phones |
 | `@codetograph/kinukey-crypto-contracts` | The key interface, encodings and errors | Node and phones |
 | `@codetograph/kinukey-wallet-storage` | The encrypted local tables | Any SQLite, encrypted on phones |
 | `@codetograph/kinukey-native-key-manager` | Keys in the phone's own key store | Phones |

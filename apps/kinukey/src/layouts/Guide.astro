@@ -11,12 +11,15 @@ interface Props {
   title: string;
   description: string;
   lead: string;
-  /** What has been tested, and what hasn't. */
+  /** What has been tested. */
   tested: string;
-  points: readonly { title: string; text: string }[];
+  /** What still has to happen before the first release, if that's worth a line of its own. */
+  planned?: string;
+  /** `link` goes on at the end of the text. */
+  points: readonly { title: string; text: string; link?: { words: string; href: string; after: string } }[];
 }
 
-const { title, description, lead, tested, points } = Astro.props;
+const { title, description, lead, tested, planned, points } = Astro.props;
 const here = Astro.url.pathname.replace(/\/$/, '');
 const index = guide.findIndex((page) => page.href.replace(/\/$/, '') === here);
 if (index < 0) throw new Error(`${here} isn't in the guide's list in docs-nav.ts`);
@@ -47,13 +50,16 @@ const next = guide[index + 1];
 
     <div class="points">
       {points.map((point) => (
-        <div><h2>{point.title}</h2><p>{point.text}</p></div>
+        <div><h2>{point.title}</h2><p>{point.text}{point.link && <>{' '}<a href={point.link.href}>{point.link.words}</a>{point.link.after}</>}</p></div>
       ))}
     </div>
 
     <slot name="more" />
 
-    <p class="tested"><span>Works in tests</span>{' '}{tested}</p>
+    <div class="stands">
+      <p><span class="tested">Works in tests</span><span>{tested}</span></p>
+      {planned && <p><span class="planned">Planned</span><span>{planned}</span></p>}
+    </div>
 
     <nav class="turn" aria-label="Previous and next">
       <a href={previous.href} class="turn-back"><Fragment set:html={icon('back')} />{previous.title}</a>

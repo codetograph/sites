@@ -18,6 +18,7 @@ const c = {
   lilac: '#b38dff',
   green: '#7fe0b0',
   red: '#ff9a8f',
+  amber: '#ffc46b',
   paper: '#e9f1f4',
   paperLine: '#b9c6cc',
 };
@@ -131,6 +132,44 @@ const file = (x: number, y: number, scale = 1) =>
 const paper = (x: number, y: number, w: number, h: number, turn: number, inner: string) =>
   `<g transform="rotate(${turn} ${x + w / 2} ${y + h / 2})"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="5" fill="${c.paper}"/>${inner}</g>`;
 
+type Point = readonly [number, number];
+const CENTER: Point = [46, 51.5];
+/** The mark's hexagon in three equal parts, each with the center as one corner. */
+const PARTS: readonly (readonly Point[])[] = [
+  [CENTER, [5, 28.5], [46, 5], [87, 28.5]],
+  [CENTER, [87, 28.5], [87, 74.5], [46, 98]],
+  [CENTER, [46, 98], [5, 74.5], [5, 28.5]],
+];
+
+/** One part, a little smaller than its place, with the middle cut out in a curve. */
+function partPath(corners: readonly Point[]): string {
+  const middle = [0, 1].map((axis) => corners.reduce((sum, corner) => sum + corner[axis]!, 0) / 4);
+  const [center, from, far, to] = corners.map(([x, y]): Point => [middle[0]! + (x - middle[0]!) * 0.85, middle[1]! + (y - middle[1]!) * 0.85]) as [Point, Point, Point, Point];
+  const cut = 17;
+  const near = ([x, y]: Point): Point => {
+    const length = Math.hypot(x - center[0], y - center[1]);
+    return [center[0] + ((x - center[0]) * cut) / length, center[1] + ((y - center[1]) * cut) / length];
+  };
+  const at = ([x, y]: Point) => `${x.toFixed(1)} ${y.toFixed(1)}`;
+  return `M${at(near(from))}L${at(from)}L${at(far)}L${at(to)}L${at(near(to))}A${cut} ${cut} 0 0 0 ${at(near(from))}Z`;
+}
+
+/** The mark in three parts. `have` lists the ones that are there. The others are dashed, or left out with `alone`. */
+function pieces(x: number, y: number, size: number, have: readonly number[], { alone = false, onPaper = false, dash = 3.4 } = {}): string {
+  gradients += 1;
+  const id = `mark-${gradients}`;
+  const [low, high, gap] = onPaper ? ['#c93ba8', '#8a5ce0', c.muted] : ['#e84cc4', '#b38dff', c.frame];
+  const parts = PARTS.map((corners, i) => {
+    if (have.includes(i)) return `<path d="${partPath(corners)}" fill="url(#${id})" stroke="url(#${id})" stroke-width="5" stroke-linejoin="round"/>`;
+    if (alone) return '';
+    return `<path d="${partPath(corners)}" stroke="${gap}" stroke-width="${dash}" stroke-dasharray="7 7" stroke-linecap="round" stroke-linejoin="round"/>`;
+  });
+  return `<g transform="translate(${x} ${y}) scale(${(size / 92).toFixed(4)})"><defs><linearGradient id="${id}" x1="0" y1="103" x2="92" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="${low}"/><stop offset="1" stop-color="${high}"/></linearGradient></defs>${parts.join('')}</g>`;
+}
+
+const person = (x: number, y: number, color = c.body, scale = 1) =>
+  `<g transform="translate(${x} ${y}) scale(${scale})" fill="${color}"><circle cx="0" cy="-9" r="6.5"/><path d="M-12 12a12 11 0 0 1 24 0z"/></g>`;
+
 /** The made-up recovery code from the wallet's own screens. */
 const recoveryCode = (x: number, y: number, size: number) =>
   ['K7QD', '2M9X', 'VR4T', '8HNB', 'P3WZ', '6YCE']
@@ -170,6 +209,7 @@ const ICONS = {
   site: '<path d="M4 9l1.5-4h13L20 9M4 9v10h16V9M4 9c0 3 4 3 4 0 0 3 4 3 4 0 0 3 4 3 4 0 0 3 4 3 4 0"/>',
   phone: '<rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 18h2"/>',
   page: '<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M8 13h8M8 16h5"/>',
+  person: '<circle cx="12" cy="8" r="4.5"/><path d="M4 21a8 7.5 0 0 1 16 0"/>',
   office: '<path d="M4 20h16M6 20V10M10 20V10M14 20V10M18 20V10M3 10l9-6 9 6z"/>',
 };
 export type IconName = keyof typeof ICONS;
@@ -210,6 +250,7 @@ export const tiles = [
   svg(120, 76, `${wallPart(56, 4, 8, 20)}${wallPart(56, 50, 8, 22)}${arrow(14, 37, 104, 37)}<circle cx="18" cy="37" r="7" fill="${c.pink}"/>${line(18, 60, 42, 60, c.line, 3)}${line(18, 14, 42, 14, c.line, 3)}`),
   svg(120, 76, `${box(16, 8, 88, 60, 9, c.night, c.frame, 2.5)}<circle cx="31" cy="25" r="5.5" fill="${c.pink}"/>${line(44, 25, 90, 25, c.text, 5)}${[40, 54].map((y) => `<circle cx="31" cy="${y}" r="4.6" stroke="${c.muted}" stroke-width="1.8"/>${line(44, y, 84, y, c.line, 5)}`).join('')}`),
   svg(120, 76, `<g transform="translate(14 8) scale(.46)"><path d="M10 0h70l24 24v96a10 10 0 0 1-10 10H10a10 10 0 0 1-10-10V10A10 10 0 0 1 10 0z" fill="${c.surface}" stroke="${c.frame}" stroke-width="3" stroke-linejoin="round"/><path d="M80 0v14a10 10 0 0 0 10 10h14" stroke="${c.frame}" stroke-width="3" stroke-linejoin="round"/>${hexagon(26, 48, 52, 'line')}</g>${words(73, 46, 20, '+', { color: c.body, middle: true })}${paper(84, 20, 26, 36, 6, line(89, 30, 104, 30, c.muted, 3) + line(89, 38, 104, 38, c.muted, 3) + line(89, 46, 100, 46, c.muted, 3))}`),
+  svg(120, 76, `${[17, 39, 61].map((y, i) => person(22, y, i < 2 ? c.pink : c.frame, 0.6)).join('')}${arrow(37, 18, 54, 30)}${arrow(37, 39, 54, 39)}${pieces(64, 12, 46, [0, 1], { dash: 5 })}`),
 ];
 
 /* ---------- your identity ---------- */
@@ -341,5 +382,79 @@ export const back = () =>
       cross(136, 166, 19) +
       phone(182, 12, 104, 186, hexagon(201, 68, 66, 'stamp'), c.body) +
       tick(286, 176, 20),
+    'The old phone is crossed out. The new phone has your mark.',
+  );
+
+/* ---------- people you trust ---------- */
+
+export const givePieces = () =>
+  svg(
+    260,
+    190,
+    phone(17, 10, 58, 100, pieces(28, 40, 36, [0])) +
+      paper(98, 16, 64, 92, -4, pieces(112, 30, 36, [1], { onPaper: true }) + line(108, 82, 152, 82, c.paperLine, 4) + line(108, 92, 138, 92, c.paperLine, 4)) +
+      `<g transform="translate(184 14) scale(.62)"><path d="M10 0h62l24 24v116a10 10 0 0 1-10 10H10a10 10 0 0 1-10-10V10A10 10 0 0 1 10 0z" fill="${c.surface}" stroke="${c.frame}" stroke-width="3" stroke-linejoin="round"/><path d="M72 0v14a10 10 0 0 0 10 10h14" stroke="${c.frame}" stroke-width="3" stroke-linejoin="round"/>${pieces(19, 34, 58, [2])}${lock(58, 108, 32, c.text)}</g>` +
+      [[46, 'Sara'] as const, [130, 'Omar'] as const, [214, 'Lena'] as const].map(([x, name]) => person(x, 138) + words(x, 172, 14, name, { middle: true })).join(''),
+    'Sara keeps a piece on a phone, Omar on a printed card, and Lena in a locked file.',
+  );
+
+export function twoPieces(): string {
+  const people = [
+    { name: 'Sara', y: 38, helps: true },
+    { name: 'Omar', y: 95, helps: true },
+    { name: 'Lena', y: 152, helps: false },
+  ];
+  const rows = people.map(
+    ({ name, y, helps }, i) =>
+      person(22, y + 1, helps ? c.body : c.frame, 0.9) +
+      words(42, y + 5, 14, name, helps ? {} : { color: c.muted, weight: 500 }) +
+      pieces(84, y - 20, 36, helps ? [i] : [], { alone: helps }),
+  );
+  return svg(
+    260,
+    190,
+    rows.join('') +
+      arrow(130, 38, 160, 66) +
+      arrow(130, 95, 160, 92) +
+      phone(168, 8, 84, 172, pieces(181, 58, 58, [0, 1]) + words(210, 150, 13, '2 of 3', { middle: true }), c.body),
+    'Two of the three pieces go into a new phone. The third one isn’t needed.',
+  );
+}
+
+export function waitAWeek(): string {
+  const days = Array.from({ length: 7 }, (_, i) => {
+    const [x, y, gone] = [20 + (i % 4) * 27, 74 + Math.floor(i / 4) * 29, i < 3];
+    return (
+      box(x, y, 21, 22, 5, gone ? c.pink : c.surface, gone ? c.pink : c.line, 1.8) +
+      words(x + 10.5, y + 15.5, 12, String(i + 1), { color: gone ? c.night : c.body, weight: 500, font: 'JetBrains Mono', middle: true })
+    );
+  });
+  return svg(
+    260,
+    190,
+    box(8, 28, 128, 116, 14, c.night, c.frame, 3) +
+      line(40, 20, 40, 36, c.frame, 5) +
+      line(104, 20, 104, 36, c.frame, 5) +
+      words(72, 60, 15, '7 days', { middle: true }) +
+      days.join('') +
+      phone(
+        158,
+        8,
+        94,
+        172,
+        `<path d="M205 40l17 29h-34z" stroke="${c.amber}" stroke-width="3" stroke-linejoin="round"/>${line(205, 51, 205, 59, c.amber, 3)}<circle cx="205" cy="64.5" r="1.7" fill="${c.amber}"/>${words(205, 95, 12.5, 'Is this you?', { middle: true })}<rect x="169" y="132" width="72" height="28" rx="14" fill="${c.lilac}"/>${words(205, 150.5, 12.5, 'Stop it', { color: c.night, middle: true })}`,
+      ),
+    'A calendar with seven days, three of them gone. The old phone asks: Is this you? It has a button to stop it.',
+  );
+}
+
+export const backThroughPeople = () =>
+  svg(
+    260,
+    190,
+    phone(26, 26, 80, 140, `${hexagon(44, 70, 44, 'old')}<path d="M38 30l12 19-9 12 14 18" stroke="${c.frame}" stroke-width="2.5" stroke-linejoin="round"/>`, '#3a4a52') +
+      cross(106, 150, 17) +
+      phone(142, 8, 94, 172, hexagon(160, 60, 58, 'stamp'), c.body) +
+      tick(236, 160, 18),
     'The old phone is crossed out. The new phone has your mark.',
   );
