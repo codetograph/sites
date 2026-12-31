@@ -64,7 +64,7 @@ KinuKey's `/docs` is a guide for anyone: a front page and six short pages, one p
 - codetograph keeps its own logo (`apps/codetograph/public/logo.png` and its favicons). Product logos never replace it.
 - Each product site has its logo at `public/logo.svg`. It shows in the header, the hero (not on phones, where the header sits just above it) and the docs header. `favicon.svg`, `favicon-32x32.png` and `apple-touch-icon.png` are the same artwork centred on a square.
 - The product cards on codetograph.com use copies in `apps/codetograph/public/products/`. When a logo changes, change both.
-- GanuKeep, the first product, has no site yet. Its coming soon card shows the name and a picture of its early design, without a logo (`public/products/ganukeep-home.webp`, see-through background). When it's ready, the full card replaces this one.
+- GanuKeep, the first product, has no site yet. Its coming soon card shows its logo (`public/products/ganukeep.svg`) and a picture of a home in the app (`public/products/ganukeep-home.webp`, see-through background). When it's ready, the full card replaces this one.
 - Load a logo with `<img>`, never inline: every file uses the same `title` and `product-gradient` ids. Set its height and leave the width automatic so it keeps its shape. Don't recolor it.
 - The sites have a dark theme only. The logos also read on white, for light browser tabs.
 
